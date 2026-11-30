@@ -14,7 +14,7 @@ Cada regla sale de una corrección real. Si una aparece en la pantalla, se borra
 5. **Un estado que cambia se actualiza en el mismo lugar.** No se apila un aviso por cada cambio ("Agregada", "Sonando", "Terminó").
 6. **La confirmación va a quien actuó.** A todos va solo el resultado que les importa.
 7. **Primitivas de la plataforma antes que inventos.** Si la plataforma ya lo resuelve (fechas relativas, reacciones, diálogos nativos), se usa eso. Si no lo resuelve bien, se quita la función en vez de dar un rodeo: un contador que avanza a saltos cada 10 segundos es un rodeo.
-8. **Una sola forma de hacer cada cosa.** Nunca dos controles para la misma acción.
+8. **Una sola forma de hacer cada cosa.** Nunca dos controles para la misma acción. Un mismo control en dos pantallas es el mismo componente, y los radios siguen una sola escala según el tipo de elemento.
 9. **El botón principal dice qué va a pasar.** Si tiene estados, cambia de nombre según lo que hará ("Instalar", "Actualizar", "Abrir").
 10. **Los ajustes se cierran solo con Guardar o Cancelar.** Nada de ✕, Escape o clic afuera que deje la duda de si el cambio se guardó.
 11. **Los avisos nunca tapan la acción principal.**
