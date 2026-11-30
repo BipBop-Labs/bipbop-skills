@@ -46,6 +46,11 @@ Si una regla general choca con la voz de Revi, manda la voz de Revi.
    escribe una oración ("El permiso vence el 3 de marzo", no "Permiso · 3 mar").
 11. **No uses las comillas angulares (`«` `»`).** Para citar, usa comillas
    normales (`"Borrador"`, no `«Borrador»`).
+12. **Etiquetas y mensajes neutros.** Un label nombra el campo ("Nueva
+   contraseña", no "La nueva"). Una acción usa el término común ("Iniciar
+   sesión", "Importar", "Descargar"). Un mensaje dice el hecho ("Contraseña
+   actualizada."). El producto no habla en primera persona plural
+   ("trajimos", "buscamos") ni usa coloquialismos ("¿Las traemos?").
 
 ## Botones y etiquetas no son descripciones
 

@@ -4,6 +4,11 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ## [Unreleased]
 
+### Added
+
+- Skills `ui-design` y `ui-critique` (`bipbop-skills` 0.11.0). `ui-design` diseña respetando el design system del proyecto, prefiere patrones familiares e investiga el caso antes de dibujar; trae `references/criterio.md` (criterio de la casa y señales de "hecho por IA") y `references/oficio.md` (piso de oficio). `ui-critique` lanza tres revisores aislados (usabilidad, evidencia en el navegador y olfato) y sintetiza hallazgos de P0 a P3. La estructura de la crítica se inspira en [impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) y parte del piso de oficio en [frontend-design-deslop](https://github.com/samber/cc-skills) (MIT); el texto es propio.
+- `microcopy`: regla 12, etiquetas y mensajes neutros.
+
 ### Changed
 
 - `bipbop-skills` 0.9.0: las skills de los plugins `adr` y `bipflow` pasan a `skills/`, y los dos plugins se borran. El marketplace publica solo `bipbop-skills`. Las skills `init`, `distill`, `new` y `review` de `adr` cambian de nombre a `adr-init`, `adr-distill`, `adr-new` y `adr-review`. `commit`, `pr` y `adr` mantienen su nombre. `validate-adrs.py` y `stop-suggest.py` pasan a `skills/adr/scripts/`, y sus tests a `skills/adr/tests/`. Quien tenga `adr@bipbop` o `bipflow@bipbop` debe desinstalarlos y usar los nombres nuevos (tabla en el README).
