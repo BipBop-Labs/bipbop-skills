@@ -1,52 +1,53 @@
 ---
 name: pr
-description: 'Abre un pull request desde un agente con secciones para quien revisa y para el cliente: resumen técnico, plan de pruebas y resumen en español. Úsala cuando la persona pide crear un PR o preparar su descripción.'
+description: 'Abre un pull request desde un agente: autorevisión obligatoria con pr-review que la persona ve antes de crear la PR, rama base, y una descripción de un minuto con la tabla de decisiones, el blast radius, la verificación y un resumen para el cliente. Úsala cuando la persona pide crear una PR, "arma la PR", "abre la PR en draft", "PR contra stg", "stacked PR", o preparar su descripción.'
 ---
 
 # Pull request
 
-Esta guía ayuda a un agente a abrir un pull request. La descripción del PR sirve a quien revisa el código y también al cliente.
+Esta guía ayuda a un agente a abrir una PR. La descripción sirve a quien revisa el código y también al cliente.
+
+Un repositorio o un equipo puede tener una skill de PR propia que extiende esta (reviewers, labels, tarjetas). Si existe, esa skill dice qué agrega. El resto sale de aquí.
 
 ## When to use
 
-- La persona pide crear un PR o escribir su descripción.
+- La persona pide crear una PR o escribir su descripción.
 - La rama actual tiene commits que no están en la rama base.
-- No uses esta skill para revisar un PR ajeno, mergear ni cerrar PRs.
+- No uses esta skill para revisar una PR ajena, mergear ni cerrar PRs.
 
 ## Precondiciones
 
-- La persona pidió abrir el PR. Publicar un PR es un efecto externo, así que no lo hagas por iniciativa propia.
+- La persona pidió abrir la PR. Publicar una PR es un efecto externo, así que no lo hagas por iniciativa propia.
 - `gh auth status` responde autenticado.
-- La rama no tiene un PR abierto. Si `gh pr view --json url` devuelve uno, actualízalo con `gh pr edit`. No crees otro.
+- La rama no tiene una PR abierta. Si `gh pr view --json url` devuelve una, actualízala con `gh pr edit`. No crees otra.
 
-## Procedure
+## 1. Autorevisión obligatoria
 
-1. **Reúne el contexto**
-   - Rama actual: `git branch --show-current`.
-   - Rama base: la que da la sección [Rama base](#rama-base). Resuélvela antes de mirar los commits o el diff, porque git calcula los dos contra la base.
-   - Commits que difieren: `git log <base>..HEAD --oneline`.
-   - Cambios completos: `git diff <base>...HEAD`.
-   - Agrega el contexto extra que entregue la persona.
-2. **Pregunta si tienes dudas.** Si el diff no muestra el objetivo del cambio, pregunta antes de escribir la descripción.
-3. **Empuja la rama**: `git push -u origin <rama>`. No uses force push, salvo que la persona lo pida explícitamente.
-4. **Crea el PR** con `gh pr create --base <base> --title "<título conciso>" --body-file <archivo>`. Escribe el cuerpo en un archivo temporal, para que el shell no rompa las comillas ni los backticks. Usa esta estructura para el cuerpo:
+No corras `git push` ni `gh pr create` antes de terminar esta sección. Si la persona pide la PR con apuro, esta sección no se salta.
 
-````markdown
-**Target:** `<rama-base>`
+1. Resuelve la base con [Rama base](#rama-base).
+2. Saca del diff los pantallazos, logs de prueba y archivos de verificación que quedaron del trabajo.
+3. Corre la review sobre la rama contra esa base. Usa la skill de review del repositorio o del equipo si existe. Si no, usa `bipbop-skills:pr-review`. Un reporte anterior vale solo si es de esta conversación, del mismo commit `HEAD` y de la misma base.
+4. Muestra a la persona el reporte completo, con el formato de `pr-review`: la tabla de decisiones y los hallazgos. No lo resumas. No publiques nada en GitHub: todavía no hay PR.
+5. Si el reporte es "Sin comentarios", dilo en una línea y sigue.
+6. Si el reporte tiene hallazgos o decisiones implícitas, no arregles nada todavía. Pregunta qué hacer, con estas opciones:
+   - **Arreglar**: la persona dice cuáles hallazgos. Arréglalos en commits nuevos y vuelve al paso 3.
+   - **Crear la PR igual**: los hallazgos abiertos van en el cuerpo (sección 3).
+   - **Otra cosa**: la persona escribe qué hacer.
+7. Sigue solo con la respuesta de la persona. Sin respuesta, no hay PR.
 
-## Summary of Changes
-- <descripción técnica y factual>
+Dos casos no preguntan:
 
-## Test Plan
-- [ ] <paso de verificación concreto>
+- Un flujo que ya corrió la review en un loop y decidió qué arreglar. Usa el reporte de su última ronda y sigue.
+- Una PR que promueve la rama de integración a la rama por defecto. Cada cambio pasó su review al entrar a la rama de integración.
 
-## Resumen para el cliente
-```
-- <cambio en español, sin detalles técnicos>
-```
-````
+## 2. Datos que faltan: pregunta, no supongas
 
-5. **Devuelve la URL del PR.**
+Si la persona no los dijo, pregunta en un solo mensaje:
+
+- **Draft o ready for review**.
+- **Reviewer en GitHub**.
+- **Base**, solo si [Rama base](#rama-base) no la resuelve.
 
 ## Rama base
 
@@ -78,21 +79,70 @@ Las reglas anteriores dan el valor por defecto, no una restricción.
 Si la persona no nombra la base, no tomes la base de la documentación del repositorio ni de PRs anteriores cuando contradicen esta regla.
 En ese caso, informa la contradicción y pregunta.
 
-## Secciones
+En un stack, la base es la rama de la PR anterior.
 
-- **Summary of Changes** (inglés): escribe hechos, sin opiniones. Resume el cambio y no repitas la lista de commits. Hazlo breve y fácil de escanear.
-- **Test Plan**: escribe pasos concretos que cubren los flujos afectados. Marca una casilla solo si ejecutaste ese paso. Deja el resto sin marcar para quien revisa.
-- **Resumen para el cliente** (español): ponlo dentro de un bloque de código, para copiar y pegar. Incluye solo los cambios que la persona usuaria ve, en lenguaje simple y sin detalle técnico.
+## 3. Descripción
+
+Carga `bipbop-skills:writing` antes de escribir el cuerpo y aplícala a cada frase. Escribe el cuerpo en un archivo temporal y pásalo con `--body-file`, para que el shell no rompa las comillas ni los backticks.
+
+````markdown
+**Target:** `<rama-base>`
+
+## Why
+<el problema y por qué importa, en una o dos frases>
+
+## What changed
+<la solución, en una a tres líneas>
+
+## Scope
+- <qué queda fuera, o qué entró que nadie pidió>
+
+## Tradeoffs
+| Decisión | Explícita/Implícita | Comentario |
+|---|---|---|
+| <qué se decidió> | <Explícita o Implícita> | <qué alternativa se descartó y por qué> |
+
+## Blast Radius
+- `<archivo o símbolo>`: <qué cambia en la estructura y qué se rompe si falla>
+
+## Verification
+- [ ] <paso de verificación concreto>
+
+## Resumen para el cliente
+```
+- <cambio visible para la persona usuaria, en español y sin detalle técnico>
+```
+````
+
+Una persona lee el cuerpo en un minuto: menos de 40 líneas con texto, con las secciones en este orden. Cada bullet y cada celda es una frase de 30 palabras o menos. Un dato va en una sola sección. Omite las secciones vacías.
+
+- **Why** y **What changed**: máximo 2 frases en Why y 3 en What changed. Sin bullets, sin lista de commits y sin recorrido por archivos. En un stack, la primera línea de Why dice `Stacked sobre #N <rama>`.
+- **Scope**: lo que quedó fuera del alcance y lo que entró sin que la persona lo pida. Una decisión con una alternativa descartada va en Tradeoffs.
+- **Tradeoffs**: la tabla "Decisiones del autor" que entregó `pr-review` en la sección 1, con sus mismas columnas y reglas. Copia la tabla del reporte y corrige las filas que cambiaron con los arreglos.
+- **Blast Radius**: máximo 3 líneas con lo que una regla de CI no puede juzgar: un patrón nuevo donde el repo ya tiene otro, lógica que repite algo que ya existe, o un cambio en un límite entre módulos, en el modelo de datos o en una interfaz pública. Cada línea dice qué otra parte del sistema depende de eso. Si el cambio toca o contradice un ADR, cita su ID.
+- **Verification**: pasos que cubren los flujos afectados. Marca una casilla solo si ejecutaste ese paso. Si un test falla, dilo aquí. Un cambio de UI lleva pantallazos de antes y después, que no cuentan en el tope de líneas. Para cambios de un agente LLM, escribe preguntas concretas con la respuesta esperada.
+- **Open Findings**: si la persona eligió crear la PR con hallazgos sin arreglar, agrega `## Open Findings` después de Verification, con el mismo texto del reporte.
+- **Resumen para el cliente** (español): dentro de un bloque de código, para copiar y pegar. Solo cambios que la persona usuaria ve, en lenguaje simple. El título queda en español aunque el resto esté en inglés.
+
+## 4. Crear
+
+```bash
+git push -u origin <rama>
+gh pr create --base <base> --head <rama> [--draft] \
+  --title "<título conciso>" --body-file <archivo> [--reviewer <usuario>] --assignee @me
+```
+
+No uses force push, salvo que la persona lo pida explícitamente. Devuelve la URL de la PR.
 
 ## Pitfalls
 
-- **Datos sensibles.** En un repositorio abierto, el cuerpo del PR es público. No incluyas credenciales, rutas locales, nombres de clientes ni datos reales.
-- **Base equivocada.** Resuelve la base con la sección Rama base antes de crear el PR. Si corriges la base después, la revisión cambia de sitio. El error típico es usar la rama por defecto de GitHub en un repositorio que tiene `stg`.
+- **Datos sensibles.** En un repositorio abierto, el cuerpo de la PR es público. No incluyas credenciales, rutas locales, nombres de clientes ni datos reales.
+- **Base equivocada.** Resuelve la base antes de la autorevisión y antes de crear la PR. Si corriges la base después, la review cambia de sitio. El error típico es usar la rama por defecto de GitHub en un repositorio que tiene `stg`.
 - **Promoción confundida con trabajo.** Estar en `stg` no dice por sí solo qué PR quiere la persona. Si dudas entre "rama nueva hacia `stg`" y "`stg` hacia `main`", y no tienes una señal de la persona o del estado de las ramas, pregunta.
-- **Descripción inflada.** Un PR chico lleva secciones cortas. No inventes riesgos, migraciones ni pruebas que no existen.
-- **Trabajo pendiente.** Si dejaste algo fuera del alcance o un test falla, dilo en el cuerpo del PR, no solo en el chat.
+- **Descripción inflada.** Una PR chica lleva secciones cortas. No inventes riesgos, migraciones ni pruebas que no existen.
+- **Trabajo pendiente.** Si dejaste algo fuera del alcance o un test falla, dilo en el cuerpo de la PR, no solo en el chat.
 
 ## Verification
 
-- `gh pr view --json url,title,body,baseRefName,headRefName` muestra el PR con las tres secciones.
-- `baseRefName` es la rama que dio la sección Rama base, o la rama que nombró la persona.
+- `gh pr view --json url,baseRefName,reviewRequests,body` muestra la base que dio Rama base (o la que nombró la persona) y el reviewer pedido.
+- El cuerpo tiene menos de 40 líneas, la misma tabla de decisiones que la persona vio en la sección 1, y cada hallazgo que quedó abierto.

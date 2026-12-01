@@ -6,6 +6,8 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ### Added
 
+- Skill `pr-review` (`bipbop-skills` 0.12.0): el método de review de PRs que antes vivía en la pauta de un equipo. Reconstruye la intención, arma la tabla de decisiones del autor, busca con un subagente por foco y verifica cada candidato con un subagente nuevo. Revisa regresiones inesperadas, fallas típicas del código de agentes y el tamaño de la PR. Reporta con Conventional Comments, con un tope de 5 hallazgos. Carga la pauta propia del repositorio cuando existe.
+- `pr` (`bipbop-skills` 0.12.0): autorevisión obligatoria con `pr-review` antes de empujar. La persona ve el reporte y decide si arregla o crea la PR igual. La descripción cambia a Why, What changed, Scope, Tradeoffs (la tabla de decisiones de la review), Blast Radius, Verification y Resumen para el cliente, con un tope de 40 líneas.
 - Skills `ui-design` y `ui-critique` (`bipbop-skills` 0.11.0). `ui-design` diseña respetando el design system del proyecto, prefiere patrones familiares e investiga el caso antes de dibujar; trae `references/criterio.md` (criterio de la casa y señales de "hecho por IA") y `references/oficio.md` (piso de oficio). `ui-critique` lanza tres revisores aislados (usabilidad, evidencia en el navegador y olfato) y sintetiza hallazgos de P0 a P3. La estructura de la crítica se inspira en [impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) y parte del piso de oficio en [frontend-design-deslop](https://github.com/samber/cc-skills) (MIT); el texto es propio.
 - `microcopy`: regla 12, etiquetas y mensajes neutros.
 
