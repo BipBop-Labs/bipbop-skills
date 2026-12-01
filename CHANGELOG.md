@@ -4,6 +4,10 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ## [Unreleased]
 
+### Changed
+
+- `ui-design` (`bipbop-skills` 0.12.1): se activa con cualquier cambio visible para el usuario, correos y PDFs incluidos, aunque nadie pida diseño. Un cambio chico en una pantalla que ya existe se salta la investigación y el mock.
+
 ### Added
 
 - Skill `pr-review` (`bipbop-skills` 0.12.0): el método de review de PRs que antes vivía en la pauta de un equipo. Reconstruye la intención, arma la tabla de decisiones del autor, busca con un subagente por foco y verifica cada candidato con un subagente nuevo. Revisa regresiones inesperadas, fallas típicas del código de agentes y el tamaño de la PR. Reporta con Conventional Comments, con un tope de 5 hallazgos. Carga la pauta propia del repositorio cuando existe.
