@@ -24,6 +24,8 @@ Incluidas en el plugin `bipbop-skills`.
 | [`research-first`](skills/research-first/) | Investigar cómo resuelve la industria una tarea (estándares, regulaciones, guías y errores conocidos), destilarlo en un brief con fuentes y hacer la tarea apoyada en él. |
 | [`simple-writing`](skills/simple-writing/) | Reescribir textos para que se entiendan a la primera, en lenguaje simple o lectura fácil. |
 | [`test-audit`](skills/test-audit/) | Filtrar tests nuevos al escribirlos y auditar tests de bajo valor, acoplados a la implementación o duplicados. Adaptada de [OpenClaw](https://github.com/openclaw/openclaw) (MIT). |
+| [`ui-critique`](skills/ui-critique/) | Criticar una interfaz que ya existe con tres revisores aislados (usabilidad con las heurísticas de Nielsen, evidencia en el navegador y olfato de slop) y entregar hallazgos de P0 a P3. |
+| [`ui-design`](skills/ui-design/) | Diseñar pantallas y mocks que respetan el design system del proyecto, usan patrones que el usuario ya conoce e investigan cómo se resuelve el caso antes de dibujar. Trae el criterio de la casa y la lista de señales de "hecho por IA". |
 | [`writing`](skills/writing/) | Escribir todo texto para una persona o un agente (respuestas, informes, PRs, commits, mensajes, prompts) con las reglas de ASD-STE100, para que no se pueda malinterpretar, en inglés y en español. Adaptada de la skill homónima del [plugin de PostHog](https://github.com/PostHog/ai-plugin) (MIT). |
 
 ## Instalar y mantener al día
