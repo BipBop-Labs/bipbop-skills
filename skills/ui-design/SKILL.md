@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: Diseña pantallas, componentes y mocks que respetan el design system del proyecto y usan patrones que el usuario ya conoce. Úsala al crear o cambiar una interfaz, armar un mock o un prototipo, o cuando digan "diseña", "haz un mock", "cómo debería verse", "propón la pantalla". Para evaluar una interfaz que ya existe, usa ui-critique.
+description: Diseña o cambia cualquier cosa que el usuario ve respetando el design system del proyecto y patrones que ya conoce, como pantallas, componentes, estilos (CSS, Tailwind), mocks, prototipos, correos HTML y PDFs del producto. Úsala siempre que vayas a crear o modificar algo visible, aunque nadie diga "diseño" ("agrega un botón", "arma el correo de bienvenida", "haz la página de X"), y cuando digan "diseña", "haz un mock" o "cómo debería verse". Para evaluar una interfaz que ya existe, usa ui-critique.
 ---
 
 # Diseño de interfaces
@@ -10,6 +10,8 @@ Tres leyes, en este orden:
 1. **Consistencia con el sistema existente**, antes que cualquier otra cosa.
 2. **Lo familiar gana.** Los usuarios pasan casi todo su tiempo en otros sitios y esperan que este funcione igual (ley de Jakob). Un patrón propio necesita una razón que el usuario note.
 3. **El oficio no se negocia:** estados completos, accesibilidad y teléfono.
+
+Un cambio chico dentro de una pantalla que ya existe (un botón, un campo, un texto, un ajuste de estilo) hace solo los pasos 1, 2, 5 y 6. La investigación y el mock van cuando hay una pantalla, un correo o un patrón nuevo.
 
 ## 1. Leer el sistema
 
