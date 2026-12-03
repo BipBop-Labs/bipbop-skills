@@ -32,6 +32,8 @@ Los pasos 4 a 6 corren con subagentes, como dice "Cómo correr la review".
 
 La review tiene cuatro etapas: buscar, verificar, ordenar y publicar. Quien busca no verifica sus propios hallazgos, porque un agente que encontró algo tiende a defenderlo.
 
+Si el MCP de Paseo está disponible, lee [references/paseo.md](references/paseo.md) antes de lanzar los subagentes: delega la búsqueda y la verificación a familias de proveedores distintas entre sí (y distintas al autor en autorevisión). Sin Paseo, usa los subagentes nativos del host con contexto limpio.
+
 1. **Prepara el contexto.** Haz los pasos 1 a 3: la intención en dos líneas, el diff completo y la tabla de decisiones. Lista también los `AGENTS.md` y `CLAUDE.md` que aplican: el de la raíz y los de cada carpeta con archivos cambiados.
 2. **Busca en paralelo.** Lanza un subagente por foco. Cada uno recibe la intención, la descripción de la PR, la tabla de decisiones, el diff y solo las categorías que le tocan:
    - **Bugs y regresiones**: lógica, datos, seguridad, "Regresiones inesperadas", migraciones y tests.

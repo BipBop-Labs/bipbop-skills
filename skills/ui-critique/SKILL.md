@@ -15,6 +15,8 @@ description: Critica una interfaz que ya existe (una pantalla, un mock o una PR 
 
 Lanza tres subagentes en paralelo. Ninguno ve el trabajo de los otros. Cada uno recibe solo el objetivo, la ruta del design system y su pauta; nunca la intención del autor ni tu opinión.
 
+Si el MCP de Paseo está disponible, lanza los revisores en otra familia de proveedores distinta a la del orquestador y del autor. Usa el flujo de [../pr-review/references/paseo.md](../pr-review/references/paseo.md) para elegir proveedor, restringir a solo análisis y archivar cada subagente.
+
 | Revisor | Qué hace | Qué entrega |
 | --- | --- | --- |
 | **A. Usabilidad** | Lee el código y mira la pantalla. Pone nota de 0 a 4 a las 10 heurísticas de Nielsen ([rubrica.md](references/rubrica.md)). Revisa la carga cognitiva: decisiones con más de cuatro opciones a la vista y datos que hay que recordar entre pantallas. Recorre la pantalla como cada persona. | Notas, de tres a cinco problemas y dos o tres aciertos. |
