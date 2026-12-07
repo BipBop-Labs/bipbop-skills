@@ -115,6 +115,15 @@ candidates and ask the user to reply with one verdict per number.
 
 ### 6. Act on each verdict
 
+For a site-specific departure from an accepted ADR, do not write a new ADR.
+If the user wants an exception, point to the
+[exception workflow](../adr/SKILL.md#exceptions-to-an-accepted-adr).
+Save `verdict: pending` until the approved exception record exists. Then
+record `verdict: accepted` with the governing ADR and the exception link.
+Skip the ordinary ADR-writing steps for that case. The triage verdict does
+not replace review or approval. Record a departure as adoption debt only if
+evidence places it at the ADR's adoption revision.
+
 - **Accept a policy or procedure candidate:** write it with the "Policy or
   procedure" steps of `/bipbop-skills:adr-new`. Record `verdict: accepted` and
   `doc: <path>` in place of `adr`.
