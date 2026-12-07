@@ -1,9 +1,12 @@
 # Known debt
 
-Things in this codebase that look deliberate but are not. Agents and people can
-fix these without an ADR. When you fix one, delete its entry.
+Accidents, workarounds, and unreviewed departures from ADR adoption. An entry
+does not authorize a departure. When you fix it or record an approved
+exception, delete its debt entry.
 
-Format: one entry per item. Keep each entry shorter than five lines.
+Format: one entry per item. Keep each entry short.
+For adoption debt, mark it **unreviewed debt** and record the site and baseline
+revision.
 
 <!-- KNOWN-DEBT:START -->
 <!-- KNOWN-DEBT:END -->

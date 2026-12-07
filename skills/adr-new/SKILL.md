@@ -42,8 +42,8 @@ the steps below one time for each part.
    consolidate existing records. Create a new record only for a separate concern.
    If the request seeks an exception to an accepted ADR, use the
    [exception workflow](../adr/SKILL.md#exceptions-to-an-accepted-adr).
-   Do not create a separate ADR for the exception. Otherwise, if an existing
-   record already covers the concern fully, link to it and stop.
+   Stop the ADR-writing steps. Do not create another ADR for the exception.
+   Otherwise, if an existing record covers the concern, link to it and stop.
 3. **Write the draft from evidence, not memory.** Sources, in order: the conversation
    so far, `git diff` / `git diff --staged`, the files touched. Fill:
    - Context: the situation that forces the decision, with `file:line` or commit evidence.
@@ -58,8 +58,8 @@ the steps below one time for each part.
    about decisions, rationale, or status that the session did not already confirm.
    Do not infer a reason to fill the template. If the user confirms the qualifying decision
    but its reason is not available, use `Rationale status: unknown`.
-   Apply the [exception workflow](../adr/SKILL.md#exceptions-to-an-accepted-adr)
-   to any legacy baseline you identify during adoption.
+   When the repository adopts the decision, identify existing departures and
+   record them under [known debt](../adr/SKILL.md#known-debt-log).
 5. **Write the confirmed current text.** Update existing ADRs in place. Create
    `NNNN-slug.md` only if step 2 justified a new file. Use the repository
    template or `${CLAUDE_PLUGIN_ROOT}/skills/adr/templates/adr-template.md`,
