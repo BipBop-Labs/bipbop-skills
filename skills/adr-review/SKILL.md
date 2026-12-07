@@ -50,10 +50,15 @@ branch, else `HEAD`) or `--staged`.
    related ADRs first. A technical change alone is not a finding. When the intent is not certain or
    the evidence is not available, report that. Do not report it as a missing ADR.
    Also flag contradictory records, and references that a consolidation left behind.
+   Check each claimed exception against the
+   [exception workflow](../adr/SKILL.md#exceptions-to-an-accepted-adr).
+   Report a departure that lacks a matching approved exception. Do not treat
+   a baseline as approval or run a new exception review on the author's behalf.
 5. **Check known debt.** For each changed file, grep `known-debt.md` for its
-   path or the keywords of the item. If the diff touches a listed item, say that
-   a change to it is permitted. If the diff appears to fix it, suggest the removal of
-   the entry.
+   path or the keywords of the item. Report an unchanged baseline as known debt
+   touched, not as a new violation. If the diff fixes the debt, suggest removal
+   of its entry. Flag a new, copied, expanded, or materially changed departure
+   as a likely violation unless a matching exception covers it.
 6. **Validator.** Run
    `python3 "${CLAUDE_PLUGIN_ROOT}/skills/adr/scripts/validate-adrs.py" --no-code-scan`
    only if the diff touches the ADR, policy, or procedure folder. Include its errors.

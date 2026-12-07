@@ -115,6 +115,11 @@ candidates and ask the user to reply with one verdict per number.
 
 ### 6. Act on each verdict
 
+Apply the [exception workflow](../adr/SKILL.md#exceptions-to-an-accepted-adr)
+when a candidate departs from an accepted ADR. A triage verdict does not
+replace independent review. Record unreviewed pre-existing departures as debt.
+If review or approval is pending, do not record the candidate as accepted.
+
 - **Accept a policy or procedure candidate:** write it with the "Policy or
   procedure" steps of `/bipbop-skills:adr-new`. Record `verdict: accepted` and
   `doc: <path>` in place of `adr`.

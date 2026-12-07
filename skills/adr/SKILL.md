@@ -147,6 +147,48 @@ rewrites. It does not permit silent changes to accepted decisions.
 5. An ADR whose `paths` no longer exist is a sign that it is stale. Mention it. Do
    not delete the ADR.
 
+## Exceptions to an accepted ADR
+
+Check the ADR's scope first. An out-of-scope change needs no exception. If
+the ADR explicitly prohibits exceptions, seek a decision change from its
+decider. Follow the repository's approval process for all decision changes.
+
+Identify each pre-existing departure at adoption by its location and baseline
+revision. Mark it **unreviewed debt**. Keep it on the debt log until someone
+removes it or obtains an exception. A baseline grants no permission to add,
+copy, expand or materially change a departure.
+
+Before storing a deliberate exception, give a fresh-context agent the ADR,
+exact proposed change, alternatives, and behavioral evidence. Ask it to find
+a compliant implementation and challenge the claimed need, scope and risks.
+Give it read-only access and no author conversation. If a viable alternative
+or unresolved objection remains, use the alternative or revise and submit
+again. If independent review is unavailable, leave the request pending.
+The agent supplies evidence. The repository's usual decision maker approves.
+
+If the Paseo MCP is available, choose a reviewer from another provider family.
+Call `list_profiles` first. If no profile fits, discover available providers,
+models, and modes. Request a completion notification and archive the agent after
+collecting its report. If cross-provider review is unavailable, use a fresh
+native subagent. Never substitute the author's self-review.
+
+Record each approved case once under its governing ADR, or in its linked
+register. Give each case its own justification in the PR description with the
+same fields:
+
+- **Scope / What changed** identifies the exact site and behavior covered.
+- **Why (explanation)** states what requirement a compliant solution cannot meet.
+- **Tradeoffs** names the strongest compliant alternative and its specific cost.
+- **Blast radius** names affected callers or workflows.
+- **Verification** records the check and result, review identity or reference,
+  the strongest objection and its resolution, and the decision maker's approval.
+
+Reuse an approved exception only when the site, behavior, and justification
+still match. A new site, even with the same justification, needs its own review.
+Reopen review when the scope, behavior, or justification changes. Remove the
+entry when the code complies. A line move or formatting-only edit that leaves
+the exception's scope and behavior intact does not need a new review.
+
 ## Known-debt log
 
 `docs/adr/known-debt.md` lists things that look deliberate but are not:
