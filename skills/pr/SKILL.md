@@ -41,16 +41,16 @@ Para las demás PRs, sigue estos pasos:
    - **Fuera del loop**: `nitpick` y `Follow-up:` (problemas previos que la PR no introdujo). Nunca extienden el loop.
 5. Si no hay ítems del primer ni del segundo grupo, pasa al paso 9.
 6. Si hay decisiones implícitas, hallazgos `question` o cortes de PR, muestra el reporte completo. Pregunta cómo decidirlos antes de cambiar código:
-   - **Decidir y seguir**: aplica la respuesta de la persona. Si cambiaste código, commitea en commits nuevos y vuelve al paso 3; si solo aclaraste la descripción, pasa al paso 7 (o al paso 9 si no hay hallazgos accionables).
+   - **Decidir y seguir**: aplica la respuesta de la persona. Si cambiaste código, commitea en commits nuevos y vuelve al paso 3. Si solo aclaraste la descripción y quedan hallazgos accionables, pasa al paso 7. Si no quedan hallazgos accionables, pasa al paso 9.
    - **Crear la PR igual**: pasa al paso 9 y deja los hallazgos abiertos en `## Open Findings`.
    - **Otra cosa**: la persona indica cómo seguir.
-7. Si hay hallazgos accionables, entra al loop de corrección con `bipbop-skills:fix` (máximo 3 vueltas):
+7. Si ya corriste 3 vueltas acumuladas y quedan hallazgos accionables, pasa al paso 8. Si no, entra al loop con `bipbop-skills:fix` (máximo 3 vueltas):
    - **Vuelta 1 a 3**:
      1. Agrupa los hallazgos que comparten una misma causa raíz. No parches síntoma por síntoma.
      2. Carga `bipbop-skills:fix` y úsala sobre los hallazgos accionables. Sigue su procedimiento hasta verificar el arreglo en la misma superficie.
      3. Commitea los arreglos en commits nuevos (usa `bipbop-skills:commit` si aplica).
      4. Vuelve a correr la review contra la base. En las vueltas 2 y 3, revisa solo los commits del arreglo y confirma si cerraron los hallazgos abiertos, sin sumar `nitpick` nuevos.
-     5. Actualiza las filas de la tabla de decisiones que cambiaron con el arreglo y clasifica el reporte nuevo como en el paso 4. Si aparece una decisión o `question` nueva, ve al paso 6. Si no quedan hallazgos accionables, pasa al paso 9.
+     5. Actualiza las filas de la tabla de decisiones que cambiaron y clasifica el reporte nuevo como en el paso 4. Si aparece un ítem del primer grupo, pasa al paso 6 conservando las vueltas ya corridas. Si no quedan hallazgos accionables, pasa al paso 9.
    - **Oscilación**: si un arreglo repite un hallazgo que ya corregiste o rompe otra parte del diff, para el loop y ve al paso 8.
 8. **Más de 3 vueltas u oscilación (replanteo desde la raíz)**: si después de 3 vueltas siguen hallazgos accionables, para el loop. No corras una cuarta vuelta.
    - Revisa qué comparten los hallazgos de las vueltas anteriores (acoplamiento, estado compartido, borde entre módulos equivocado o un supuesto falso).
