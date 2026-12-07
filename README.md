@@ -17,7 +17,7 @@ Incluidas en el plugin `bipbop-skills`.
 | [`commit`](skills/commit/) | Crear commits atómicos: revisar el diff real, elegir qué stagear, seguir el estilo del repositorio y respetar los hooks. |
 | [`create-skills`](skills/create-skills/) | Crear, revisar, validar y empaquetar skills portables siguiendo las mejores prácticas de Claude, Codex y ChatGPT. |
 | [`microcopy`](skills/microcopy/) | Escribir botones, errores, vacíos, confirmaciones y otros textos breves de interfaz. |
-| [`code-principles`](skills/code-principles/) | Nueve principios para todo el código que diseñas, escribes, arreglas o revisas, con una prueba por principio. |
+| [`code-principles`](skills/code-principles/) | Diez principios para todo el código que diseñas, escribes, arreglas o revisas. |
 | [`fix`](skills/fix/) | Arreglar un bug en su causa: reproducirlo, encontrar la causa con evidencia, test que falla primero, refactor de la sección si su diseño causó el bug, y verificar donde se reprodujo. |
 | [`pr`](skills/pr/) | Abrir un pull request con autorevisión obligatoria (`pr-review`) que la persona ve antes de crear la PR, y una descripción de un minuto con la tabla de decisiones, el blast radius, la verificación y un resumen para el cliente. Apunta a `stg` cuando el repositorio la tiene. |
 | [`pr-review`](skills/pr-review/) | Revisar una PR, un diff o una rama: intención primero, tabla de decisiones del autor, búsqueda y verificación con subagentes separados, regresiones inesperadas, fallas típicas del código de agentes, reporte con Conventional Comments y comentarios en la PR. Usa la pauta propia del repositorio cuando existe. |
