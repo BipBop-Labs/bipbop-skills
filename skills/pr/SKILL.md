@@ -1,6 +1,6 @@
 ---
 name: pr
-description: 'Abre un pull request desde un agente: autorevisión obligatoria con pr-review que la persona ve antes de crear la PR, rama base, y una descripción de un minuto con la tabla de decisiones, el blast radius, la verificación y un resumen para el cliente. Úsala cuando la persona pide crear una PR, "arma la PR", "abre la PR en draft", "PR contra stg", "stacked PR", o preparar su descripción.'
+description: 'Abre un pull request desde un agente: autorevisión obligatoria con pr-review en loop con fix (hasta 3 vueltas antes de replantear el enfoque), rama base, y una descripción de un minuto con la tabla de decisiones, el blast radius, la verificación y un resumen para el cliente. Úsala cuando la persona pide crear una PR, "arma la PR", "abre la PR en draft", "PR contra stg", "stacked PR", o preparar su descripción.'
 ---
 
 # Pull request
@@ -23,23 +23,42 @@ Un repositorio o un equipo puede tener una skill de PR propia que extiende esta 
 
 ## 1. Autorevisión obligatoria
 
-No corras `git push` ni `gh pr create` antes de terminar esta sección. Si la persona pide la PR con apuro, esta sección no se salta.
+No corras `git push` ni `gh pr create` antes de terminar esta sección. Aunque la persona pida la PR con apuro, cumple esta sección igual.
+
+Dos casos saltan el loop:
+
+- Un flujo que ya corrió la review en un loop sobre el mismo commit `HEAD` y la misma base. Usa el reporte de su última vuelta y pasa a la sección 2.
+- Una PR que promueve la rama de integración a la rama por defecto. Cada cambio pasó su review al entrar a la rama de integración. Pasa a la sección 2.
+
+Para las demás PRs, sigue estos pasos:
 
 1. Resuelve la base con [Rama base](#rama-base).
 2. Saca del diff los pantallazos, logs de prueba y archivos de verificación que quedaron del trabajo.
-3. Corre la review sobre la rama contra esa base. Usa la skill de review del repositorio o del equipo si existe. Si no, usa `bipbop-skills:pr-review`. Un reporte anterior vale solo si es de esta conversación, del mismo commit `HEAD` y de la misma base.
-4. Muestra a la persona el reporte completo, con el formato de `pr-review`: la tabla de decisiones y los hallazgos. No lo resumas. No publiques nada en GitHub: todavía no hay PR.
-5. Si el reporte es "Sin comentarios", dilo en una línea y sigue.
-6. Si el reporte tiene hallazgos o decisiones implícitas, no arregles nada todavía. Pregunta qué hacer, con estas opciones:
-   - **Arreglar**: la persona dice cuáles hallazgos. Arréglalos en commits nuevos y vuelve al paso 3.
-   - **Crear la PR igual**: los hallazgos abiertos van en el cuerpo (sección 3).
-   - **Otra cosa**: la persona escribe qué hacer.
-7. Sigue solo con la respuesta de la persona. Sin respuesta, no hay PR.
-
-Dos casos no preguntan:
-
-- Un flujo que ya corrió la review en un loop y decidió qué arreglar. Usa el reporte de su última ronda y sigue.
-- Una PR que promueve la rama de integración a la rama por defecto. Cada cambio pasó su review al entrar a la rama de integración.
+3. Corre la review sobre la rama contra esa base. Usa la skill de review del repositorio o del equipo si existe. Si no, usa `bipbop-skills:pr-review`. Un reporte anterior vale solo si es de esta conversación, del mismo commit `HEAD` y de la misma base. No publiques comentarios en GitHub: todavía no hay PR.
+4. Separa el reporte en tres grupos:
+   - **Decisiones implícitas de producto o hallazgos `question`**: necesitan decisión de la persona. No los cambies por tu cuenta.
+   - **Hallazgos accionables**: `issue` o `suggestion` sobre el código o las reglas del diff (en especial los `blocking`).
+   - **Fuera del loop**: `nitpick` y `Follow-up:` (problemas previos que la PR no introdujo). Nunca extienden el loop.
+5. Si el reporte es "Sin comentarios", o si solo tiene ítems fuera del loop y ninguna decisión implícita pendiente, pasa al paso 9.
+6. Si hay decisiones implícitas de producto o hallazgos `question`, muestra el reporte completo (tabla de decisiones y hallazgos) y pregunta cómo decidirlas antes de arreglar código:
+   - **Decidir y seguir**: la persona responde cada punto. Aplica los cambios necesarios o registra la decisión en la descripción.
+   - **Crear la PR igual**: los hallazgos abiertos van en `## Open Findings` (sección 3).
+   - **Otra cosa**: la persona indica cómo seguir.
+7. Si hay hallazgos accionables, entra al loop de corrección con `bipbop-skills:fix` (máximo 3 vueltas):
+   - **Vuelta 1 a 3**:
+     1. Agrupa los hallazgos que comparten una misma causa raíz. No parches síntoma por síntoma.
+     2. Carga `bipbop-skills:fix` y úsala sobre los hallazgos accionables. Reproduce el fallo, encuentra la causa con evidencia, arregla el patrón y verifica en la misma superficie.
+     3. Commitea los arreglos en commits nuevos (usa `bipbop-skills:commit` si aplica).
+     4. Vuelve a correr la review contra la base. En las vueltas 2 y 3, revisa solo los commits del arreglo y confirma si cerraron los hallazgos abiertos. No sumes `nitpick` nuevos.
+   - **Oscilación**: si un arreglo repite un hallazgo que ya corregiste o rompe otra parte del diff, para el loop y ve al paso 8.
+8. **Más de 3 vueltas u oscilación (replanteo desde la raíz)**: si después de 3 vueltas siguen hallazgos accionables, para el loop. No corras una cuarta vuelta.
+   - Revisa qué comparten los hallazgos de las vueltas anteriores (acoplamiento, estado compartido, borde entre módulos equivocado o un supuesto falso).
+   - Muestra a la persona el reporte completo de la última vuelta y explica en pocas líneas la causa raíz que impide cerrar el loop.
+   - Pregunta qué hacer antes de editar más archivos o empujar:
+     - **Replantear el enfoque**: propón un diseño distinto desde la raíz y espera aprobación antes de implementarlo.
+     - **Crear la PR igual**: deja los hallazgos abiertos en `## Open Findings` y sugiere abrir la PR en `--draft`.
+     - **Otra cosa**: la persona indica cómo seguir.
+9. Antes de pasar a la sección 2, muestra a la persona el reporte completo de la última vuelta (tabla de decisiones y hallazgos sin resumir). Si el loop arregló hallazgos, agrega una línea por vuelta con qué cambió.
 
 ## 2. Datos que faltan: pregunta, no supongas
 
@@ -118,10 +137,10 @@ Una persona lee el cuerpo en un minuto: menos de 40 líneas con texto, con las s
 
 - **Why** y **What changed**: máximo 2 frases en Why y 3 en What changed. Sin bullets, sin lista de commits y sin recorrido por archivos. En un stack, la primera línea de Why dice `Stacked sobre #N <rama>`.
 - **Scope**: lo que quedó fuera del alcance y lo que entró sin que la persona lo pida. Una decisión con una alternativa descartada va en Tradeoffs.
-- **Tradeoffs**: la tabla "Decisiones del autor" que entregó `pr-review` en la sección 1, con sus mismas columnas y reglas. Copia la tabla del reporte y corrige las filas que cambiaron con los arreglos.
+- **Tradeoffs**: la tabla "Decisiones del autor" que entregó `pr-review` en la sección 1, con sus mismas columnas y reglas. Copia la tabla de la última vuelta y corrige las filas que cambiaron con los arreglos.
 - **Blast Radius**: máximo 3 líneas con lo que una regla de CI no puede juzgar: un patrón nuevo donde el repo ya tiene otro, lógica que repite algo que ya existe, o un cambio en un límite entre módulos, en el modelo de datos o en una interfaz pública. Cada línea dice qué otra parte del sistema depende de eso. Si el cambio toca o contradice un ADR, cita su ID.
 - **Verification**: pasos que cubren los flujos afectados. Marca una casilla solo si ejecutaste ese paso. Si un test falla, dilo aquí. Un cambio de UI lleva pantallazos de antes y después, que no cuentan en el tope de líneas. Para cambios de un agente LLM, escribe preguntas concretas con la respuesta esperada.
-- **Open Findings**: si la persona eligió crear la PR con hallazgos sin arreglar, agrega `## Open Findings` después de Verification, con el mismo texto del reporte.
+- **Open Findings**: si quedaron hallazgos sin arreglar y la persona eligió crear la PR igual, agrega `## Open Findings` después de Verification, con el mismo texto del reporte.
 - **Resumen para el cliente** (español): dentro de un bloque de código, para copiar y pegar. Solo cambios que la persona usuaria ve, en lenguaje simple. El título queda en español aunque el resto esté en inglés.
 
 ## 4. Crear
@@ -140,9 +159,11 @@ No uses force push, salvo que la persona lo pida explícitamente. Devuelve la UR
 - **Base equivocada.** Resuelve la base antes de la autorevisión y antes de crear la PR. Si corriges la base después, la review cambia de sitio. El error típico es usar la rama por defecto de GitHub en un repositorio que tiene `stg`.
 - **Promoción confundida con trabajo.** Estar en `stg` no dice por sí solo qué PR quiere la persona. Si dudas entre "rama nueva hacia `stg`" y "`stg` hacia `main`", y no tienes una señal de la persona o del estado de las ramas, pregunta.
 - **Descripción inflada.** Una PR chica lleva secciones cortas. No inventes riesgos, migraciones ni pruebas que no existen.
+- **Parches en cadena o loop infinito.** No parches hallazgos uno por uno en una cuarta vuelta ni extiendas el loop por `nitpick` o problemas previos (`Follow-up:`). Si tras 3 vueltas con `fix` siguen saliendo hallazgos, frena y replantea el enfoque desde la raíz.
 - **Trabajo pendiente.** Si dejaste algo fuera del alcance o un test falla, dilo en el cuerpo de la PR, no solo en el chat.
 
 ## Verification
 
 - `gh pr view --json url,baseRefName,reviewRequests,body` muestra la base que dio Rama base (o la que nombró la persona) y el reviewer pedido.
-- El cuerpo tiene menos de 40 líneas, la misma tabla de decisiones que la persona vio en la sección 1, y cada hallazgo que quedó abierto.
+- La autorevisión cerró limpia en 3 vueltas o menos, o la persona aprobó replantear el enfoque o crear la PR con los hallazgos abiertos.
+- El cuerpo tiene menos de 40 líneas, la tabla de decisiones de la última vuelta y cada hallazgo que quedó abierto.
