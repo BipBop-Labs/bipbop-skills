@@ -27,14 +27,14 @@ No corras `git push` ni `gh pr create` antes de terminar esta sección. Aunque l
 
 Dos casos saltan el loop:
 
-- Un flujo que ya corrió la review en un loop sobre el mismo commit `HEAD` y la misma base, y ya decidió qué arreglar. Usa el reporte de su última vuelta y pasa a la sección 2.
+- Un flujo que ya corrió la review en un loop sobre el mismo commit `HEAD` y la misma base, y ya decidió qué arreglar. Usa los reportes de todas sus vueltas, con lo que se hizo con cada hallazgo, y pasa a la sección 2.
 - Una PR que promueve la rama de integración a la rama por defecto. Cada cambio pasó su review al entrar a la rama de integración. Pasa a la sección 2.
 
 Para las demás PRs, sigue estos pasos:
 
 1. Resuelve la base con [Rama base](#rama-base).
 2. Saca del diff los pantallazos, logs de prueba y archivos de verificación que quedaron del trabajo.
-3. Corre la review sobre la rama contra esa base. Usa la skill de review del repositorio o del equipo si existe. Si no, usa `bipbop-skills:pr-review`. Un reporte anterior vale solo si es de esta conversación, del mismo commit `HEAD` y de la misma base. No publiques comentarios en GitHub: todavía no hay PR.
+3. Corre la review sobre la rama contra esa base. Usa la skill de review del repositorio o del equipo si existe. Si no, usa `bipbop-skills:pr-review`. Un reporte anterior vale solo si es de esta conversación, del mismo commit `HEAD` y de la misma base. No publiques comentarios en GitHub: todavía no hay PR. Guarda cada hallazgo de cada vuelta con su resolución (arreglado en qué commit, decidido por la persona, descartado y por qué o abierto). Con eso armas `## Self-review` en la sección 3.
 4. Separa el reporte en tres grupos:
    - **Decisiones implícitas, `question` o cortes de PR**: necesitan decisión de la persona. No los cambies por tu cuenta.
    - **Hallazgos accionables**: `issue` o `suggestion` sobre el código o las reglas del diff (en especial los `blocking`) que puedes arreglar en esta rama.
@@ -128,6 +128,14 @@ Carga `bipbop-skills:writing` antes de escribir el cuerpo y aplícala a cada fra
 ## Verification
 - [ ] <paso de verificación concreto>
 
+## Self-review
+<details><summary><N> vueltas: <X> arreglados, <Y> decididos, <Z> descartados</summary>
+
+| Vuelta | Hallazgo | Tipo | Resolución |
+|---|---|---|---|
+| <n> | `<archivo:línea>` <hallazgo> | <severidad y tipo> | <Arreglado en `<sha>`: qué cambió / Decidió la persona: qué / Descartado: por qué> |
+</details>
+
 ## Resumen para el cliente
 ```
 - <cambio visible para la persona usuaria, en español y sin detalle técnico>
@@ -142,6 +150,7 @@ Una persona lee el cuerpo en un minuto: menos de 40 líneas con texto, con las s
 - **Blast Radius**: máximo 3 líneas con lo que una regla de CI no puede juzgar: un patrón nuevo donde el repo ya tiene otro, lógica que repite algo que ya existe, o un cambio en un límite entre módulos, en el modelo de datos o en una interfaz pública. Cada línea dice qué otra parte del sistema depende de eso. Si el cambio toca o contradice un ADR, cita su ID.
 - **Verification**: pasos que cubren los flujos afectados. Marca una casilla solo si ejecutaste ese paso. Si un test falla, dilo aquí. Un cambio de UI lleva pantallazos de antes y después, que no cuentan en el tope de líneas. Para cambios de un agente LLM, escribe preguntas concretas con la respuesta esperada.
 - **Open Findings**: si quedaron hallazgos del diff sin arreglar (incluidos `nitpick` fuera del loop), agrega `## Open Findings` después de Verification, con el mismo texto del reporte.
+- **Self-review**: el historial de la autorevisión, para que quien revise después (persona o agente) no repita hallazgos ya resueltos ni reabra decisiones ya tomadas. Una fila por hallazgo de cada vuelta, incluidos `question` y decisiones implícitas. Los hallazgos abiertos van en Open Findings y no se repiten aquí. Va dentro de `<details>` y no cuenta en el tope de líneas. Se omite si el loop no corrió.
 - **Resumen para el cliente** (español): dentro de un bloque de código, para copiar y pegar. Solo cambios que la persona usuaria ve, en lenguaje simple. El título queda en español aunque el resto esté en inglés.
 
 ## 4. Crear
@@ -168,3 +177,4 @@ No uses force push, salvo que la persona lo pida explícitamente. Devuelve la UR
 - `gh pr view --json url,baseRefName,reviewRequests,body` muestra la base que dio Rama base (o la que nombró la persona) y el reviewer pedido.
 - La autorevisión cerró limpia en 3 vueltas o menos, o la persona aprobó replantear el enfoque o crear la PR con los hallazgos abiertos.
 - El cuerpo tiene menos de 40 líneas, la tabla de decisiones actualizada y cada hallazgo del diff que quedó abierto.
+- `## Self-review` tiene una fila por cada hallazgo resuelto en cada vuelta, con el commit del arreglo o el motivo.
