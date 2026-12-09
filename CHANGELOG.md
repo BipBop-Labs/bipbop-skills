@@ -6,6 +6,7 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ### Changed
 
+- `pr` (`bipbop-skills` 0.16.0): la descripción suma `## Self-review` en un `<details>`, con cada hallazgo de cada vuelta de la autorevisión y su resolución (commit del arreglo, decisión de la persona o motivo del descarte). Así quien revise después, persona o agente, no repite lo ya resuelto.
 - `pr` (`bipbop-skills` 0.15.0): la autorevisión entra en loop con `fix` sobre hallazgos accionables del diff (hasta 3 vueltas con re-review acotada). Excluye `nitpick` y `Follow-up:` del loop. Pide decisión ante `question`, decisiones implícitas o cortes de PR, y para al detectar oscilación o superar 3 vueltas para replantear desde la raíz.
 - `adr`, `adr-new`, `adr-review` y `adr-distill` (`bipbop-skills` 0.14.0): separan la deuda inicial de las excepciones. Cada excepción requiere una justificación y una revisión independiente antes de registrarla.
 - `code-principles` (`bipbop-skills` 0.13.1): una sola fuente por decisión, abstracciones con responsabilidad propia, interfaces fáciles de extender y convenciones del proyecto y del framework.
