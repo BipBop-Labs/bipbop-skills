@@ -60,10 +60,10 @@ Para las demás PRs, sigue estos pasos:
      - **Crear la PR igual**: deja los hallazgos abiertos en `## Open Findings` y sugiere abrir la PR en `--draft`.
      - **Otra cosa**: la persona indica cómo seguir.
 9. Antes de pasar al paso 10, muestra a la persona la tabla de decisiones actualizada y el reporte completo de la última vuelta (sin resumir). Si el loop arregló hallazgos, agrega una línea por vuelta con qué cambió; si hubo `Follow-up:`, menciónalos aparte.
-10. **Tests en verde.** Este paso corre siempre antes de la sección 2, aunque el loop no haya corrido o la persona tenga apuro. Corre sobre el `HEAD` final los tests de las áreas que toca el diff y los que el repositorio marca como obligatorios (`AGENTS.md`, `CLAUDE.md` o CI). No corras tests que llaman servicios pagados, como un LLM real.
+10. **Tests en verde.** Este paso corre antes de la sección 2 aunque el loop no haya corrido o la persona tenga apuro. Solo lo salta la PR de promoción. Corre sobre el `HEAD` final los tests de las áreas que toca el diff y los que el repositorio marca como obligatorios (`AGENTS.md`, `CLAUDE.md` o CI). No corras tests que llaman servicios pagados, como un LLM real.
     - Si todos pasan, anota los comandos y el resultado en Verification.
-    - Si un test falla por el diff, no empujes. Arréglalo con `bipbop-skills:fix`, commitea y vuelve al paso 3. Esa vuelta cuenta para el tope del paso 7.
-    - Si un test falla también en la base, compruébalo corriéndolo sobre la base. Muéstraselo a la persona y pregunta si sigue. Si sigue, dilo en Verification.
+    - Si un test falla, córrelo también sobre la base. Si falla ahí, el diff no lo rompió: muéstraselo a la persona y pregunta si sigue. Si sigue, dilo en Verification.
+    - Si el test pasa en la base, lo rompió el diff: no empujes. Arréglalo con `bipbop-skills:fix`, commitea y vuelve al paso 3. Esa vuelta cuenta para el tope del paso 7.
     - Si no puedes correr los tests (falta un servicio o el entorno), dilo y pregunta antes de seguir.
 
 ## 2. Datos que faltan: pregunta, no supongas
