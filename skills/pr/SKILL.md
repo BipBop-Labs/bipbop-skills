@@ -27,7 +27,7 @@ No corras `git push` ni `gh pr create` antes de terminar esta sección. Aunque l
 
 Dos casos saltan el loop:
 
-- Un flujo que ya corrió la review en un loop sobre el mismo commit `HEAD` y la misma base, y ya decidió qué arreglar. Usa los reportes de todas sus vueltas, con lo que se hizo con cada hallazgo, y pasa a la sección 2.
+- Un flujo que ya corrió la review en un loop sobre el mismo commit `HEAD` y la misma base, y ya decidió qué arreglar. Usa los reportes de todas sus vueltas, con lo que se hizo con cada hallazgo, y pasa al paso 10.
 - Una PR que promueve la rama de integración a la rama por defecto. Cada cambio pasó su review al entrar a la rama de integración. Pasa a la sección 2.
 
 Para las demás PRs, sigue estos pasos:
@@ -59,7 +59,12 @@ Para las demás PRs, sigue estos pasos:
      - **Replantear el enfoque**: propón un diseño distinto desde la raíz y espera aprobación antes de implementarlo.
      - **Crear la PR igual**: deja los hallazgos abiertos en `## Open Findings` y sugiere abrir la PR en `--draft`.
      - **Otra cosa**: la persona indica cómo seguir.
-9. Antes de pasar a la sección 2, muestra a la persona la tabla de decisiones actualizada y el reporte completo de la última vuelta (sin resumir). Si el loop arregló hallazgos, agrega una línea por vuelta con qué cambió; si hubo `Follow-up:`, menciónalos aparte.
+9. Antes de pasar al paso 10, muestra a la persona la tabla de decisiones actualizada y el reporte completo de la última vuelta (sin resumir). Si el loop arregló hallazgos, agrega una línea por vuelta con qué cambió; si hubo `Follow-up:`, menciónalos aparte.
+10. **Tests en verde.** Este paso corre antes de la sección 2 aunque el loop no haya corrido o la persona tenga apuro. Solo lo salta la PR de promoción. Corre sobre el `HEAD` final los tests de las áreas que toca el diff y los que el repositorio marca como obligatorios (`AGENTS.md`, `CLAUDE.md` o CI). No corras tests que llaman servicios pagados, como un LLM real.
+    - Si todos pasan, anota los comandos y el resultado en Verification.
+    - Si un test falla, córrelo también sobre la base. Si falla ahí, el diff no lo rompió: muéstraselo a la persona y pregunta si sigue. Si sigue, dilo en Verification.
+    - Si el test pasa en la base, lo rompió el diff: no empujes. Arréglalo con `bipbop-skills:fix`, commitea y vuelve al paso 3. Esa vuelta cuenta para el tope del paso 7.
+    - Si no puedes correr los tests (falta un servicio o el entorno), dilo y pregunta antes de seguir.
 
 ## 2. Datos que faltan: pregunta, no supongas
 
@@ -175,6 +180,7 @@ No uses force push, salvo que la persona lo pida explícitamente. Devuelve la UR
 ## Verification
 
 - `gh pr view --json url,baseRefName,reviewRequests,body` muestra la base que dio Rama base (o la que nombró la persona) y el reviewer pedido.
+- El paso 10 corrió sobre el `HEAD` empujado y los tests quedaron en verde, o la persona aprobó seguir con el fallo anotado en Verification.
 - La autorevisión cerró limpia en 3 vueltas o menos, o la persona aprobó replantear el enfoque o crear la PR con los hallazgos abiertos.
 - El cuerpo tiene menos de 40 líneas, la tabla de decisiones actualizada y cada hallazgo del diff que quedó abierto.
 - `## Self-review` tiene una fila por cada hallazgo resuelto en cada vuelta, con el commit del arreglo o el motivo.
