@@ -31,7 +31,7 @@ missing, do not add the test yet.
 4. Does the test need a production seam (export, flag, wrapper, injection hook)
    that no production caller needs? If yes, move the test to the real boundary.
 
-Then compare the test with each [junk pattern](#junk-patterns). A match fails the
+Then compare the test with each [junk pattern](references/junk-patterns.md). A match fails the
 gate, unless the [retention bar](#retention-bar) names the contract that the test
 guards independently.
 A test that breaks under a behavior-preserving refactor asserts the
@@ -45,30 +45,7 @@ that the bug crosses.
 
 ## Junk patterns
 
-All modes use this checklist.
-
-- assertion-free coverage probes;
-- self-comparisons and identity copiers;
-- copied fixtures, inventories, manifests, or export lists;
-- exact source, import, or string greps;
-- tests of a private predicate or call shape that duplicate tests at real
-  boundaries;
-- duplicate invocations of the same contract;
-- provider-local replays of shared helpers;
-- tests that only keep test-only exports, globals, or wrappers alive;
-- dead production code that only tests call;
-- expected values that the helper or renderer under test produces;
-- mocks that implement the asserted behavior, or one identical mock that stands
-  in for different APIs;
-- fixtures that supply the receipt, the admission, or the callback order that
-  the owner must produce;
-- persistence asserted against a store that the path never writes;
-- capability tests that restate declared flags, and do not exercise the
-  delivery or the acknowledgement that the flag promises;
-- negative controls that pass for an unrelated reason, such as a denial from a
-  different guard or a rejection that the production path never reaches;
-- names or fixtures that promise more than the input exercises, such as a
-  "retires the window" test that asserts that the window was not cleared.
+In every mode, apply the [full checklist](references/junk-patterns.md) before judging a test.
 
 ## Value bar
 
@@ -100,7 +77,7 @@ For a broad scope, run parallel discovery lanes when they are available:
 - a cross-cutting pattern sweep.
 
 Outside campaign mode, report a few high-confidence candidates, not a large
-speculative inventory. Look for the [junk patterns](#junk-patterns).
+speculative inventory. Look for the [junk patterns](references/junk-patterns.md).
 
 ## Retention bar
 

@@ -48,80 +48,15 @@ script replaces a procedure, delete the procedure.
 
 ## Folder and format
 
-Use these defaults when the repository has no ADRs yet:
-
-- `docs/adr/NNNN-slug.md`, four-digit sequential numbers that start at `0001`.
-- `docs/adr/README.md` is the index. Regenerate it between
-  `<!-- ADR-INDEX:START -->` and `<!-- ADR-INDEX:END -->`.
-- `docs/adr/known-debt.md` is the known-debt log.
-- Template: [templates/adr-template.md](templates/adr-template.md). Short,
-  YAML frontmatter, one paragraph per section. Fields: `id`, `title`, `status`,
-  `date`, `deciders`, `tags`, `paths`.
-- `paths` lists the globs that the decision governs. `/bipbop-skills:adr-review` and the validator use
-  them. Keep the list tight.
-- Policy and procedure templates: [templates/policy-template.md](templates/policy-template.md)
-  and [templates/procedure-template.md](templates/procedure-template.md). Each
-  folder has a `README.md` index between `<!-- POLICY-INDEX:START -->` or
-  `<!-- PROCEDURE-INDEX:START -->` and the matching `END` marker.
-- Pointer for agents: [templates/agents-snippet.md](templates/agents-snippet.md).
-  `/bipbop-skills:adr-init` adds it to `CLAUDE.md` or `AGENTS.md`.
-
-**Adopt, do not convert.** The repository can already have ADRs. Look in
-`docs/adr`, `doc/adr`, `docs/decisions`, `docs/architecture/decisions`, `adr/`,
-and any folder that the README links. If you find ADRs, keep their folder, numbering, and format.
-Find the status convention (frontmatter `status:` or an inline
-`**Status:**` line) and follow it. Add `paths` to the frontmatter only when the existing format
-uses frontmatter. Otherwise, record `paths` as a bullet list under the status.
-Adoption does not permit bulk rewrites or deletion of existing documents.
-Report legacy lifecycle conflicts, and propose a scoped consolidation before you change them.
-The same applies to policies and procedures. If the repository keeps them in its own folders, or
-keeps its own `## History` convention, follow the repository.
+Keep existing conventions. Read the [folder and template rules](references/format.md) before creating or editing documents.
 
 ## When an ADR is warranted
 
-Use ADRs for important, lasting design decisions that guide future development.
-The decision must be one that code, tests, configuration, or existing
-documentation cannot reliably show. The record must add essential intent, scope, or a design tradeoff.
-If that information is lost, maintainers could undo the intended architecture.
-
-Before you propose an ADR, explain which information is missing and which future
-design choice needs it. If the answer only describes how the implementation
-works, no ADR is warranted. Importance, complexity, or difficulty of reversal
-alone is not sufficient. Do not invent intent from repeated code. Do not invent a
-rationale to make a candidate qualify.
-
-Keep one source of truth: link to the implementation and the enforcement. Do not
-copy their rules. A rule that is already explicit in a different place warrants an ADR only
-when essential architectural context is missing. Use the routing test to send policies and procedures
-to their own folders.
-
-The three contrasts below show the level of decision. They are not automatic triggers:
-
-| Potential ADR, if essential context is missing | Keep in code, tests, or configuration |
-| --- | --- |
-| A shared design convention: how to divide responsibilities, its scope, and why future features must follow it | The classes, functions, and call sequence that implement that convention |
-| A system boundary: which component owns a capability and which tradeoff justifies that boundary | The current module layout, dependencies, and interface definitions |
-| A lasting architectural guarantee: what must stay true when implementations change, and which costs or limits the team accepts | The algorithm, checks, parameters, and deployment steps that give the guarantee now |
-
-"No ADR warranted" is a successful result. Keep implementation explanations
-in their existing sources. Use a local code comment when it is sufficient. Do not
-create replacement Markdown for a rejected ADR. If the intent is not clear, ask.
+Apply the [eligibility filter](references/eligibility.md) before proposing or accepting an ADR.
 
 ## Keep the collection compact and current
 
-Keep a small number of concise ADRs. Each one describes only a decision that applies now.
-First, update or consolidate related records. Add a new record only for a qualifying concern
-that does not fit coherently in an existing record. Do not merge unrelated
-concerns only to reduce the count.
-
-Rewrite all affected records together. Remove obsolete rules. Delete records
-that no longer apply or whose proposals were rejected. Do not supersede records.
-Do not keep archives, tombstones, or `History` sections: Git keeps the history.
-Keep the rationale that a reader needs to understand the current decision.
-
-When you delete or consolidate records, renumber as necessary. Update filenames,
-IDs, titles, index entries, code tags, saved distillation-state IDs, and other
-repository references together. Remove references that have no current replacement.
+Apply the [consolidation rules](references/eligibility.md#keep-the-collection-compact-and-current) before adding a record.
 
 ## Status and confirmation
 
@@ -150,46 +85,7 @@ rewrites. It does not permit silent changes to accepted decisions.
 
 ## Exceptions to an accepted ADR
 
-Check applicability against the accepted decision text and its `paths`.
-An out-of-scope change needs no exception. If the ADR prohibits exceptions,
-seek a decision change from its decider. Narrowing the ADR's scope is also a
-decision change. Follow the repository's approval process for both.
-Do not treat the [adoption baseline](#known-debt-log) as approval.
-
-Before storing a deliberate exception, give a fresh-context agent the ADR,
-exact proposed change, alternatives, and behavioral evidence. Ask it to find
-a compliant implementation and challenge the claimed need, scope and risks.
-Give it read-only access and no author conversation. If a viable alternative
-or unresolved objection remains, use the alternative or revise and submit
-again. The reviewer supplies evidence. The repository's usual decision maker
-approves. If either step is incomplete, keep the request pending. The PR can
-ask for review or approval and must state what remains pending. Do not record
-the exception as approved or rely on it while it is pending.
-
-If the Paseo MCP is available, choose a reviewer from another provider family.
-Call `list_profiles` first. If no profile fits, discover available providers,
-models, and modes. Request a completion notification and archive the agent after
-collecting its report. If cross-provider review is unavailable, use a fresh
-native subagent. Never substitute the author's self-review.
-
-Record each approved case once under its governing ADR, or in its linked
-register. Give each new or materially changed case its own justification in
-the PR description. Use these fields in the record and in the PR:
-
-- **Scope / What changed** identifies the exact site and behavior covered.
-- **Why (explanation)** states what requirement a compliant solution cannot meet.
-- **Tradeoffs** names the strongest compliant alternative and its specific cost.
-- **Blast radius** names affected callers or workflows.
-- **Verification** records the check and result, review identity or reference,
-  the strongest objection and its resolution, and the decision maker's approval.
-  In a pending PR request, state which evidence or approval is missing.
-
-Reuse an approved exception only when the site, behavior, and justification
-still match. In a later PR that relies on unchanged approval, link to the
-approved record. A new site, even with the same justification, needs review.
-Reopen review when the scope, behavior, or justification changes. Remove the
-entry when the code complies. A line move or formatting-only edit that leaves
-the exception's scope and behavior intact does not need a new review.
+Follow the [exception workflow](references/exceptions.md) for any proposed deviation. Require independent review before recording a deliberate exception.
 
 ## Known-debt log
 
