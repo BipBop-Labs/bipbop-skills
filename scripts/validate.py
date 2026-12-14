@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+MAX_SKILL_PROMPT_BYTES = 8_000
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_RE = re.compile(r"\A---\n(?P<header>.*?)\n---\n(?P<body>.+)\Z", re.DOTALL)
 FIELD_RE = re.compile(r'^(?P<key>[A-Za-z][A-Za-z0-9_-]*):\s*(?P<value>.+?)\s*$')
@@ -148,6 +149,9 @@ def main() -> int:
 
     names: dict[str, Path] = {}
     for path in skill_files:
+        size = path.stat().st_size
+        if size > MAX_SKILL_PROMPT_BYTES:
+            fail(path, f"{size} bytes exceeds Codex limit of {MAX_SKILL_PROMPT_BYTES}. Move details to references/.")
         fields = parse_frontmatter(path)
         name = fields.get("name", "")
         description = fields.get("description", "")

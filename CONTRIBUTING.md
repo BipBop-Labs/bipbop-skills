@@ -5,7 +5,7 @@
 1. Crea `skills/<nombre-kebab-case>/SKILL.md`.
 2. Incluye `name` y `description` en frontmatter. El nombre debe coincidir con la carpeta y la descripción debe explicar capacidad y disparadores.
 3. Mantén una sola meta reconocible. Separa workflows con disparadores, entradas o criterios de éxito distintos.
-4. Mueve el detalle opcional a `references/`, la automatización determinista a `scripts/` y recursos estáticos a `assets/`.
+4. Mantén cada `SKILL.md` dentro de los 8.000 bytes UTF-8 que admite Codex. Mueve el detalle opcional a `references/`, la automatización determinista a `scripts/` y recursos estáticos a `assets/`.
 5. Usa rutas relativas y verifica que cada enlace exista.
 6. Inventa ejemplos desde cero. No adaptes casos reales ni publiques identificadores, URLs o datos internos.
 7. Ejecuta `python3 scripts/validate.py`.

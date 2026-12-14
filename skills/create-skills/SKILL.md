@@ -48,100 +48,13 @@ Do not create a router skill that only points at sibling skills.
 
 Completion criterion: you know the target location, the owner, the supported hosts, the overlap decision, and the repository rules that apply.
 
-## 3. Choose the directory layout
+## 3–5. Write the skill
 
-Use one self-contained directory for each skill:
-
-```text
-skills/<skill-name>/
-├── SKILL.md
-├── references/   # optional detailed material
-├── scripts/      # optional deterministic automation
-└── assets/       # optional static resources
-```
-
-Use lowercase `kebab-case` for the folder name and the skill name.
-Keep all relative links inside the plugin root.
-Do not use machine-local paths, or symlinks that point outside the repository.
-
-Add a support directory only when the skill needs it:
-
-- `references/`: detailed guidance, API notes, schemas, checklists, or source summaries that the model loads only when it needs them;
-- `scripts/`: deterministic work that is difficult to do correctly with ordinary tools;
-- `assets/`: templates, images, fixtures, or other static inputs that the outputs use.
-
-Do not add empty directories. Do not copy the skill tree for each host.
-
-## 4. Write portable frontmatter
-
-The portable minimum is:
-
-```yaml
----
-name: example-skill
-description: Perform a specific workflow. Use when the user asks for X or needs Y.
----
-```
-
-Rules:
-
-- `name` is the same as the directory name.
-- `name` is stable and descriptive, and uses `kebab-case`.
-- `description` states the capability and the activation conditions.
-- Put the detailed procedure, the output format, and the safety rules in the body, not in the description.
-- Make the description precise, so that the skill does not activate for unrelated requests.
-- Add a host-specific field only when the current official schema supports it and the skill needs it.
-
-If the skill activates at the wrong time, fix the description first. Do not add defensive text to the body for this problem.
-
-## 5. Write an actionable body
-
-Use only sections that change behavior. The default structure is:
-
-```markdown
-# Skill title
-
-Short scope statement.
-
-## When to use
-- Positive triggers.
-- Counter-triggers.
-
-## Prerequisites
-- Exact tools, access, files, and setup.
-
-## Procedure
-1. Action with a checkable completion criterion.
-
-## Pitfalls
-- Specific failure modes and recoveries.
-
-## Verification
-- Evidence that proves the workflow succeeded.
-```
-
-### Procedure rules
-
-- Put dependent steps in an explicit order.
-- End each important step with an observable completion criterion.
-- Name the correct tool or integration when the choice matters.
-- Run work in parallel only when the tasks are independent.
-- State what the model does when an input or a tool is missing.
-- Keep a draft of an action separate from its execution in an external system.
-- After a write, require a check of the result. Do not trust a success message.
-- When an explicit user instruction and a default in the skill disagree, the user instruction wins.
-
-### Writing rules
-
-- Give direct instructions. Do not give background explanation.
-- State each rule once, and use the same term for the same thing every time.
-- With each important prohibition, state the behavior that is allowed in its place.
-- Give the reason for a rule only when the reason helps the model with edge cases.
-- Use absolute words ("always", "never") only for requirements that have no valid exception.
-- Use invented examples that teach the correct pattern and show no real data.
+Follow the [layout, frontmatter and body instructions](references/authoring.md) for each new or revised skill.
 
 ## 6. Use progressive disclosure
 
+For Codex, keep the entire UTF-8 file within 8,000 bytes.
 Keep `SKILL.md` focused on routing, decisions, and the main procedure.
 Move large or specialized material into support files.
 Link each support file from `SKILL.md`, and state when the model loads it.
@@ -177,21 +90,7 @@ Never tell an agent to use destructive commands to get past an error.
 
 ## 8. Prepare for public distribution
 
-Before you publish, inspect every file and the Git diff for:
-
-- credentials, tokens, private keys, cookies, webhooks, and internal endpoints;
-- customer names, personal data, government identifiers, private emails, and phone numbers;
-- workspace, database, channel, page, ticket, or document IDs;
-- recognizable stories that come from real conversations or incidents;
-- proprietary code, internal architecture, or confidential operating procedures;
-- third-party text, images, examples, or code that has no compatible permission and attribution.
-
-Invent public examples from the start.
-If you only replace the name of a person, and a reader can still identify the scenario, the example is not safe.
-
-For third-party material, record the source and the license.
-If a summary is enough, link to the original.
-Do not publish a chapter-by-chapter substitute for a book, long quotations, or copied examples. This rule applies also when you convert them to Markdown.
+Before sharing a package, apply the [distribution checklist](references/distribution.md).
 
 ## 9. Test activation and behavior
 
@@ -213,27 +112,7 @@ Use examples that are different enough that the model learns the decision rule, 
 
 ## 10. Validate the package
 
-At minimum:
-
-1. parse all JSON manifests;
-2. validate the YAML frontmatter, and require a `name`, a `description`, and a body that are not empty;
-3. check that each folder name is the same as its skill name, that the names are unique, and that they use `kebab-case`;
-4. resolve relative links, and reject path traversal;
-5. inspect symlinks and executable files;
-6. run the repository tests, the linters, and the secret scan;
-7. run the current first-party host validator when it is available;
-8. install the plugin from an isolated local marketplace;
-9. check that each expected `SKILL.md` is in the installed cache;
-10. do these steps again from the Git-backed branch or tag before you announce that the distribution succeeded.
-
-For this repository, run:
-
-```bash
-python3 scripts/validate.py
-claude plugin validate .
-```
-
-Then run the isolated Claude and Codex installation commands in the repository README.
+Run the [package and installation checks](references/validation.md) before delivery.
 
 ## 11. Update repository metadata
 
