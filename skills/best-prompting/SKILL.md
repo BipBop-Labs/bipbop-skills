@@ -35,6 +35,7 @@ Text that people see in an interface follows `microcopy`.
 
 Inspect each call after middleware. Trace message roles, order and text to their sources.
 Without traces, render local fixtures. If that fails, use the cold read below and report the gap.
+If fixtures stop before middleware, report that limit. Only claim parity for the stages you checked.
 
 Before you change the text, find which of these causes the failure:
 

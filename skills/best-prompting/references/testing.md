@@ -12,7 +12,7 @@ call, including retries. Cover distinct roles and conditional sections.
 Compare message counts, order, roles and exact content, including whitespace.
 Check tool definitions too if the change affects them. Investigate any difference
 before claiming parity. Do not strip dynamic text from the result to make it match.
-If you can only inspect a template, report which runtime paths remain unverified.
+If a fixture stops before middleware, report builder parity only. List the unchecked stages even when the fixture passes.
 
 ## Define success before you write the prompt
 
