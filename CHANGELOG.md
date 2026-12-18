@@ -6,6 +6,7 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ### Changed
 
+- `best-prompting` 0.17.2 distingue los cambios de estructura de los cambios de comportamiento. La revisión compara los mensajes que recibe el modelo en cada llamada.
 - `bipbop-skills` 0.17.1 mueve el detalle de diez skills a archivos de referencia para que Codex cargue las instrucciones completas. El validador comprueba el límite de 8.000 bytes por `SKILL.md`.
 - `pr` (`bipbop-skills` 0.17.0): antes del push corre siempre los tests de las áreas que toca el diff y los obligatorios del repositorio, sobre el último commit. Un test rojo del diff vuelve al loop de `fix`; uno que ya fallaba en la base se pregunta. También aplica cuando otro flujo ya corrió la review.
 - `pr` (`bipbop-skills` 0.16.0): la descripción suma `## Self-review` en un `<details>`, con cada hallazgo de cada vuelta de la autorevisión y su resolución (commit del arreglo, decisión de la persona o motivo del descarte). Así quien revise después, persona o agente, no repite lo ya resuelto.

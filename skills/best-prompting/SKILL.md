@@ -9,7 +9,7 @@ Use this skill to write and review the prompts of the LLM agents in our product.
 Where the behavior differs between models, a test settles the question, not a rule.
 
 The explicit instructions of the person win over this skill.
-The conventions of the prompts that already exist in the repository also win over this skill.
+Prefer repository conventions over these defaults. Flag conflicts with reproducible evidence.
 
 ## When to use
 
@@ -31,21 +31,29 @@ Do not use it for these texts:
 
 Text that people see in an interface follows `microcopy`.
 
-## Before you edit: make sure the prompt is the problem
+## Diagnose or review a prompt
 
-A failure does not always mean that an instruction is missing.
+Inspect each call after middleware. Trace message roles, order and text to their sources.
+Without traces, render local fixtures. If that fails, use the cold read below and report the gap.
+
 Before you change the text, find which of these causes the failure:
 
 - **Missing context.** The model did not have a fact, a definition, or the purpose of the task. Give it.
 - **Conflicting instructions.** Two parts of the prompt disagree, or the prompt and another loaded file disagree. Remove the conflict. A third rule makes it worse.
 - **An instruction that over-applies.** A rule that exists causes the behavior. Remove the rule or make it narrower.
 - **A tool problem.** The tool is missing, its description is bad, or it returns data that the model cannot use.
-- **A rule that needs enforcement.** A rule that must hold every time (a permission, a required format, a safety limit) belongs in code: a schema, a validator, a hook, or a permission check. A prompt states a policy. It cannot guarantee it.
+- **A rule that needs enforcement.** A prompt explains policy. Use a schema, validator or permission check to enforce it.
 - **No way to tell.** There are no cases to run, so nobody knows if a change helped.
 
 When the fix is a tool, a validator, or a permission, say so.
 A change outside the prompt is a valid result of prompt work.
 The prompt then gets one sentence of policy, so the model can explain the limit.
+
+## Choose the test
+
+- **Diagnosis only.** Report evidence and unknowns. Stop before editing.
+- **Refactor only.** [Replay each call](references/testing.md#replay-each-call). If messages match byte for byte and only source layout changed, report coverage and stop.
+- **Behavior change.** Compare both versions on the same [eval cases](references/testing.md).
 
 ## Procedure
 
@@ -81,7 +89,7 @@ Read the [model guidance](references/models.md) before choosing defaults or chan
 
 ## Review a prompt
 
-Do the checks below.
+Check roles and order after middleware as described above.
 Then report the findings, the most consequential first.
 For each finding, give the problem, its location in the prompt, and the change that fixes it.
 List separately the questions that block the release and that only the author can answer.
@@ -111,7 +119,7 @@ A prompt that reads well and fails its cases is not good. A plain prompt that pa
 
 The work is done when:
 
-- you ran the prompt on the model that it will ship on, or the response says clearly that you did not run it, why, and what you did instead;
-- the response describes the outputs that you read, with any failure that remains;
+- you verified byte-for-byte parity for a refactor or ran the prompt on the target model. If neither was possible, report why and what you checked instead;
+- the response reports the comparison or the outputs you read and any remaining failures;
 - each instruction that you added or removed comes from a stated requirement or a behavior that you saw, and the facts that the author did not have are marked as assumptions;
 - a final read found no contradictions and no repeated rules.

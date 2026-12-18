@@ -2,6 +2,18 @@
 
 Read this file when a prompt will run more than a few times, when you change a prompt that already works, or when you move a prompt to a different model.
 
+## Replay each call
+
+Capture each model request after middleware or render it with a local fixture.
+Use synthetic or redacted data. Hold the clock, generated IDs, tool results and
+prior model responses fixed. Replay the same state on both versions for each
+call, including retries. Cover distinct roles and conditional sections.
+
+Compare message counts, order, roles and exact content, including whitespace.
+Check tool definitions too if the change affects them. Investigate any difference
+before claiming parity. Do not strip dynamic text from the result to make it match.
+If you can only inspect a template, report which runtime paths remain unverified.
+
 ## Define success before you write the prompt
 
 Write down what a good output is, in terms that two people would judge the same way.
