@@ -1,46 +1,46 @@
-## Qué no se reporta
+## What not to report
 
-- Elogios y confirmaciones ("buena implementación", "es correcto", "Sugerencia: N/A"). Un ítem sin acción es ruido.
-- Resúmenes de lo que hace la PR: el autor ya lo sabe. La tabla de decisiones no es un resumen: lista solo lo que cambia comportamiento, contrato o datos.
-- Problemas que existían antes del diff y que la PR no toca.
-- Lo que atrapa el linter, el formatter o un check de CI que ya existe. Un baseline o una lista de excepciones que crece sí entra: el check pasa porque el diff subió el baseline.
-- Refactors opcionales sin un problema concreto detrás ("podría extraerse a una función").
-- Riesgos hipotéticos que dependen de un input o un estado que el código no muestra posible.
-- Pedidos de "asegurar", "confirmar" o "verificar" algo sin decir qué está mal. Si no puedes decir qué está mal, no es hallazgo.
-- Nombres o convenciones que siguen un patrón que el codebase ya tiene.
-- Ítems que solo confirman que se cumple la pauta ("sigue snake_case", "No aplica").
-- Lo que ya está comentado en la PR, por una persona o por una review anterior.
-- Hallazgos de los que no quedaste seguro después de verificar. Un comentario falso cuesta más que uno que falta.
+- Praise and confirmations ("buena implementación", "es correcto", "Sugerencia: N/A"). An item without an action is noise.
+- Summaries of what the PR does: the author already knows. The decision table is not a summary: it lists only what changes behavior, contract, or data.
+- Problems that existed before the diff and that the PR does not touch.
+- What the linter, the formatter, or an existing CI check catches. A baseline or an exception list that grows does count: the check passes because the diff raised the baseline.
+- Optional refactors without a specific problem behind them ("podría extraerse a una función").
+- Hypothetical risks that depend on an input or a state that the code does not show to be possible.
+- Requests to "ensure", "confirm", or "verify" something without saying what is wrong. If you cannot say what is wrong, it is not a finding.
+- Names or conventions that follow a pattern that the codebase already has.
+- Items that only confirm that the guidelines are met ("sigue snake_case", "No aplica").
+- What is already commented on the PR, by a person or by an earlier review.
+- Findings that you are not sure about after you verify them. A false comment costs more than a missing one.
 
-## Decisiones del autor
+## Author's decisions
 
-Una PR es un conjunto de decisiones. Revisa las decisiones antes que el diff línea a línea: así sabes qué importa y dónde mirar con cuidado.
+A PR is a set of decisions. Review the decisions before the line-by-line diff: that way you know what matters and where to look carefully.
 
-- **Explícita**: está en la descripción o en un commit, con su motivo.
-- **Implícita**: el código cambia un comportamiento, un contrato, un default, una fuente de datos, un permiso o qué recibe el LLM, y la descripción no lo dice (o dice lo contrario).
+- **Explicit**: it is in the description or in a commit, with its reason.
+- **Implicit**: the code changes a behavior, a contract, a default, a data source, a permission, or what the LLM receives, and the description does not say so (or says the opposite).
 
-Entran solo las decisiones que cambian comportamiento, contrato o datos. Si una decisión contradice un ADR vigente, cita su ID.
+Include only the decisions that change behavior, contract, or data. If a decision contradicts an ADR in force, cite its ID.
 
-Una decisión implícita que apaga o restringe algo que antes funcionaba es un hallazgo **bloqueante** (ver "Regresiones inesperadas"). Si la decisión puede ser correcta pero es de producto, el hallazgo es una `question (blocking)`. La pregunta pide decidirla y escribirla en la descripción, no revertirla.
+An implicit decision that turns off or restricts something that worked before is a **blocking** finding (see "Unexpected regressions"). If the decision can be correct but is a product decision, the finding is a `question (blocking)`. The question asks to decide it and write it in the description, not to revert it.
 
-## Código escrito por agentes
+## Code written by agents
 
-Estas fallas son típicas cuando un agente generó el diff. Repórtalas solo cuando las verificas en el diff.
+These failures are typical when an agent generated the diff. Report them only when you verify them in the diff.
 
-- La descripción quedó atrás de los commits, o dice "queda fuera" algo que un commit posterior sí hizo.
-- Scope creep silencioso: endpoints, variables de entorno, crons, permisos o cambios de política que la tarjeta no pide y la descripción no menciona.
-- APIs, métodos, flags o paquetes que no existen en la versión instalada, o que hacen otra cosa que lo que su nombre dice.
-- Tests que prueban el mock y no el comportamiento, aserciones débiles, o tests borrados o debilitados en el mismo diff. Pregunta de control: si metes un bug en la implementación, ¿este test falla?
-- Requisitos de la tarjeta que se cayeron sin aviso, stubs y TODOs.
-- Prompts y código desalineados: el prompt ofrece una tool, un campo o un caso que el código ya no entrega en algún camino.
-- Patrones nuevos que no siguen las convenciones del repo (otra forma de manejar errores, otro cliente HTTP, otro estilo de tests) sin motivo.
+- The description fell behind the commits, or says that something "is out of scope" when a later commit did do it.
+- Silent scope creep: endpoints, environment variables, crons, permissions, or policy changes that the card does not ask for and the description does not mention.
+- APIs, methods, flags, or packages that do not exist in the installed version, or that do something different from what their name says.
+- Tests that test the mock and not the behavior, weak assertions, or tests deleted or weakened in the same diff. Control question: if you put a bug in the implementation, does this test fail?
+- Card requirements that were dropped without notice, stubs, and TODOs.
+- Prompts and code out of alignment: the prompt offers a tool, a field, or a case that the code no longer delivers on some path.
+- New patterns that do not follow the repo conventions (another way to handle errors, another HTTP client, another test style) without a reason.
 
-## Regresiones inesperadas
+## Unexpected regressions
 
-Revisa la PR contra lo que el código hacía antes, no solo contra lo que dice que hace ahora. Una capacidad que se apaga sin querer no rompe tests ni muestra errores. Alguien la nota semanas después, cuando la busca.
+Review the PR against what the code did before, not only against what it says it does now. A capability that is turned off by accident does not break tests or show errors. Someone notices it weeks later, when they look for it.
 
-- Si la PR reescribe un init, un cliente o una integración (SDKs de analytics o de errores, clientes HTTP, workers, logging), compara la config vieja con la nueva, opción por opción. La descripción nombra cada capacidad que queda apagada como decisión. Si no la nombra, es **bloqueante**, y el hallazgo dice qué se apaga.
-- Lee en la librería qué desactiva cada flag nuevo, no solo su nombre. Algunos flags apagan más de lo que dicen. Por ejemplo, en posthog-js `advanced_disable_flags` también bloquea la config remota que prende el replay.
-- Compara lo que se borra o se mueve (un init, un middleware, un provider, un hook) con la versión anterior. Cada comportamiento queda en un lugar nuevo, o la PR lo saca como decisión explícita.
-- Las capacidades que fallan en silencio (carga lazy, features que dependen de config remota, un try/except que traga el error, un fallback) necesitan un test que falle si dejan de estar disponibles. Si la PR toca una de esas y no hay test, pídelo.
-- La verificación de la PR incluye probar en el entorno de integración que lo que ya funcionaba sigue funcionando, no solo lo nuevo.
+- If the PR rewrites an init, a client, or an integration (analytics or error SDKs, HTTP clients, workers, logging), compare the old config with the new one, option by option. The description names each capability that is turned off as a decision. If it does not name it, it is a **blocking**, and the finding says what is turned off.
+- Read in the library what each new flag disables, not only its name. Some flags turn off more than they say. For example, in posthog-js `advanced_disable_flags` also blocks the remote config that turns on replay.
+- Compare what is deleted or moved (an init, a middleware, a provider, a hook) with the previous version. Each behavior ends up in a new place, or the PR removes it as an explicit decision.
+- Capabilities that fail silently (lazy loading, features that depend on remote config, a try/except that swallows the error, a fallback) need a test that fails if they stop being available. If the PR touches one of those and there is no test, ask for it.
+- The PR verification includes testing in the integration environment that what already worked still works, not only what is new.

@@ -1,25 +1,25 @@
-## Cómo correr la review
+## How to run the review
 
-La review tiene cuatro etapas: buscar, verificar, ordenar y publicar. Quien busca no verifica sus propios hallazgos, porque un agente que encontró algo tiende a defenderlo.
+The review has four stages: search, verify, sort, and publish. Whoever searches does not verify their own findings, because an agent that found something tends to defend it.
 
-Si el MCP de Paseo está disponible, lee [references/paseo.md](paseo.md) antes de lanzar los subagentes: delega la búsqueda y la verificación a familias de proveedores distintas entre sí (y distintas al autor en autorevisión). Sin Paseo, usa los subagentes nativos del host con contexto limpio.
+If the Paseo MCP is available, read [references/paseo.md](paseo.md) before you launch the subagents: delegate the search and the verification to provider families that are different from each other (and different from the author in a self-review). Without Paseo, use the host's native subagents with clean context.
 
-1. **Prepara el contexto.** Haz los pasos 1 a 3: la intención en dos líneas, el diff completo y la tabla de decisiones. Lista también los `AGENTS.md` y `CLAUDE.md` que aplican: el de la raíz y los de cada carpeta con archivos cambiados.
-2. **Busca en paralelo.** Lanza un subagente por foco. Cada uno recibe la intención, la descripción de la PR, la tabla de decisiones, el diff y solo las categorías que le tocan:
-   - **Bugs y regresiones**: lógica, datos, seguridad, "Regresiones inesperadas", migraciones y tests.
-   - **Pauta del repositorio y `AGENTS.md`**: las categorías de la pauta, tamaño y duplicación. Cada hallazgo cita la regla exacta que rompe.
-   - **Código de agentes y prompts**: "Código escrito por agentes" y el contenido de los prompts (`bipbop-skills:best-prompting`). Solo si un agente escribió la PR o si la PR toca prompts.
-   - **Privacidad y T&C**: `bipbop-skills:privacy-tyc-review`. Solo si el diff cumple la condición del paso 9.
+1. **Prepare the context.** Do steps 1 to 3: the intent in two lines, the full diff, and the decision table. Also list the `AGENTS.md` and `CLAUDE.md` files that apply: the one at the root and the ones in each folder with changed files.
+2. **Search in parallel.** Launch one subagent per focus. Each one receives the intent, the PR description, the decision table, the diff, and only the categories assigned to it:
+   - **Bugs and regressions**: logic, data, security, "Unexpected regressions", migrations, and tests.
+   - **Repository guidelines and `AGENTS.md`**: the categories of the guidelines, size, and duplication. Each finding cites the exact rule that it breaks.
+   - **Agent code and prompts**: "Code written by agents" and the content of the prompts (`bipbop-skills:best-prompting`). Only if an agent wrote the PR or if the PR touches prompts.
+   - **Privacy and T&C**: `bipbop-skills:privacy-tyc-review`. Only if the diff meets the condition in step 9.
 
-   Cada subagente devuelve candidatos con `archivo:línea`, qué está mal en una frase y la evidencia. Aplican "Qué no se reporta". En esta etapa, lista un candidato dudoso antes que callarlo: el filtro viene después.
-3. **Verifica.** Por cada candidato, lanza un subagente nuevo que no vio la búsqueda. Recibe la intención de la PR y el candidato, no el razonamiento de quien lo encontró. Hace el paso 5: abre el archivo completo, busca si el caso ya está resuelto, mide con una query de solo lectura si el impacto depende de datos reales, y confirma que la regla citada aplica a ese archivo. Devuelve `confirmado` con la evidencia (`archivo:línea`, output, número) o `descartado` con el motivo. Ante la duda, `descartado`. Un subagente puede verificar varios candidatos chicos del mismo archivo.
-4. **Ordena.** Junta los confirmados en una sola lista:
-   - Un problema que dos focos ven es un solo hallazgo, con todas sus ubicaciones.
-   - Asigna `(blocking)` o `(non-blocking)` como dice "Formato del reporte". Ordena por gravedad: primero los bloqueantes.
-   - Aplica el filtro del paso 6 y el tope de 5.
-   - Un bug que existía antes de la PR no cuenta en el tope y no se comenta en la PR. Si el verificador lo confirmó y es grave, menciónalo a la persona como `Follow-up:` para que abra una tarjeta.
-5. **Publica.** Como dice "Dónde queda la review".
+   Each subagent returns candidates with `file:line`, what is wrong in one sentence, and the evidence. "What not to report" applies. In this stage, list a doubtful candidate rather than leave it out: the filter comes later.
+3. **Verify.** For each candidate, launch a new subagent that did not see the search. It receives the intent of the PR and the candidate, not the reasoning of whoever found it. It does step 5: it opens the full file, checks whether the case is already handled, measures with a read-only query if the impact depends on real data, and confirms that the cited rule applies to that file. It returns `confirmed` with the evidence (`file:line`, output, number) or `discarded` with the reason. When in doubt, `discarded`. One subagent can verify several small candidates from the same file.
+4. **Sort.** Gather the confirmed ones in a single list:
+   - A problem that two focuses see is a single finding, with all its locations.
+   - Assign `(blocking)` or `(non-blocking)` as "Report format" says. Sort by severity: blockers first.
+   - Apply the filter from step 6 and the limit of 5.
+   - A bug that existed before the PR does not count toward the limit and is not commented on the PR. If the verifier confirmed it and it is serious, mention it to the person as `Follow-up:` so that they open a card.
+5. **Publish.** As "Where the review goes" says.
 
-Sin subagentes (un entorno que no los tiene, o una PR de pocas líneas), corre todo en una pasada, pero separa la búsqueda de la verificación. Primero lista todos los candidatos. Después verifícalos uno por uno contra el código, nunca a medida que aparecen.
+Without subagents (an environment that does not have them, or a PR of a few lines), run everything in one pass, but separate the search from the verification. First list all the candidates. Then verify them one by one against the code, never as they appear.
 
-**Re-review** (la PR ya tiene una review nuestra y llegaron commits nuevos): revisa solo lo que cambió desde esa review. Para cada hilo anterior, mira si el commit nuevo lo arregla. Si lo arregla, responde con el commit y resuelve el hilo. Si no, déjalo abierto y no repitas el comentario. Lee las respuestas del autor en esos hilos antes de marcar lo mismo otra vez.
+**Re-review** (the PR already has a review of ours and new commits arrived): review only what changed since that review. For each earlier thread, check whether the new commit fixes it. If it does, reply with the commit and resolve the thread. If not, leave it open and do not repeat the comment. Read the author's replies in those threads before you flag the same thing again.

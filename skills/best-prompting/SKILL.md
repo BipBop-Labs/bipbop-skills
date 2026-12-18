@@ -1,6 +1,6 @@
 ---
 name: best-prompting
-description: Mejores prácticas, agnósticas al modelo, para escribir y revisar los prompts de los agentes LLM que construimos en nuestro producto. Úsala cuando escribes, editas o revisas un system prompt, una descripción de tool, un prompt dentro de un pipeline o un brief que un agente del producto envía a sus subagentes. Úsala también cuando depuras un prompt que no se comporta como esperas y cuando revisas PRs que tocan prompts del producto. No es para briefs que un asistente de código (Claude Code, Codex) escribe para sus subagentes, ni para CLAUDE.md o AGENTS.md, ni para skills, ni para prompts de compactación de un asistente de código.
+description: Model-agnostic best practices for writing and reviewing the prompts of the LLM agents we build in our product. Use when you write, edit, or review a system prompt, a tool description, a prompt inside a pipeline, or a brief that a product agent sends to its subagents. Also use when you debug a prompt that does not behave as you expect and when you review PRs that touch product prompts. Not for briefs that a coding assistant (Claude Code, Codex) writes for its subagents, nor for CLAUDE.md or AGENTS.md, nor for skills, nor for the compaction prompts of a coding assistant.
 ---
 
 # Best prompting

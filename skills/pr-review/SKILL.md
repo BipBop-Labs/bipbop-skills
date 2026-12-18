@@ -1,61 +1,61 @@
 ---
 name: pr-review
-description: "Revisa una PR, un diff, una rama o cambios locales: reconstruye la intención, arma la tabla de decisiones del autor, busca y verifica hallazgos con subagentes separados y deja lo acordado en la PR. Úsala cuando pidan \"revisa mi PR\", \"dale una pasada a este diff\", \"qué comentarios le harías\", \"qué decisiones tomó\", \"con qué tengo que tener ojo\", y como autorevisión antes de abrir una PR propia con `pr`."
+description: "Reviews a PR, a diff, a branch, or local changes: reconstructs the intent, builds the table of the author's decisions, finds and verifies findings with separate subagents, and leaves what was agreed on the PR. Use when someone asks \"revisa mi PR\", \"dale una pasada a este diff\", \"qué comentarios le harías\", \"qué decisiones tomó\", \"con qué tengo que tener ojo\", and as a self-review before opening your own PR with `pr`."
 ---
 
-# Review de PRs
+# PR review
 
-Qué revisar en una PR, qué decisiones tomó el autor, cómo reportarlo y cómo dejarlo en la PR.
+What to review in a PR, what decisions the author made, how to report it, and how to leave it on the PR.
 
-## Pauta del repositorio
+## Repository guidelines
 
-Esta skill da el método. El repositorio o el equipo puede traer su propia pauta con categorías de qué mirar: una skill de review del equipo, un `REVIEW.md` o una sección de review en `AGENTS.md` o `CLAUDE.md`. Si existe, cárgala y recorre sus categorías en la búsqueda. Si la pauta y esta skill dicen cosas distintas, sigue la pauta.
+This skill gives the method. The repository or the team can bring its own guidelines with categories of what to look at: a team review skill, a `REVIEW.md`, or a review section in `AGENTS.md` or `CLAUDE.md`. If they exist, load them and go through their categories in the search. If the guidelines and this skill say different things, follow the guidelines.
 
-## Cómo aplicar la review
+## How to apply the review
 
-1. Antes de abrir el diff, reconstruye la intención. Lee la tarjeta o el issue enlazado, la descripción y la lista de commits. Escribe en dos líneas qué debe hacer la PR. Si un agente escribió la PR, la descripción resume lo que generó, no lo que se pidió. Además suele quedar atrás de los últimos commits: compárala con los commits.
-2. Lee el diff completo antes de comentar. El alcance y la higiene se evalúan con la PR entera, no archivo por archivo. Lee primero los contratos (schemas, tipos, endpoints, migraciones, config) y después la lógica que los usa.
-3. Arma la tabla de decisiones del autor (ver "Decisiones del autor") antes de buscar hallazgos. Muchos hallazgos graves son una decisión implícita.
-4. Recorre las categorías y guarda solo hallazgos reales del diff. Las categorías dicen qué mirar. No obligan a comentar algo de cada una.
-5. Verifica cada hallazgo en el código antes de reportarlo. Abre el archivo completo, no solo el hunk, y busca si el caso ya está resuelto. Reporta "no maneja el caso X" solo después de confirmar que no hay un check para X. Si el impacto depende de datos reales, mídelo con una query de solo lectura y pon el número en el hallazgo.
-6. Descarta lo que no pase este filtro: ¿un senior del equipo lo comentaría, y quien lo lea cambiaría algo en esta PR? Si no, no va.
-7. En toda PR, también en un refactor, revisa "Regresiones inesperadas". Si un agente escribió la PR, revisa también "Código escrito por agentes".
-8. Carga `bipbop-skills:code-principles` y aplica sus chequeos de diseño al diff.
-9. Si el diff toca datos personales, proveedores externos, logs, retención o eliminación, cookies, registro de usuarios o flujos de IA, carga `bipbop-skills:privacy-tyc-review` y aplícala. También si piden revisar privacidad o T&C. Si el diff no toca nada de eso, no la cargues.
-10. Si el repositorio tiene ADRs, cruza cada decisión con los ADRs vigentes cuyos `paths` toca el diff (`bipbop-skills:adr`).
-11. Entrega un solo reporte, aunque la review combine varias pautas. Es una lista única con un tope de 5 hallazgos en total, sin una sección por pauta. Un problema que dos pautas ven es un solo hallazgo.
-12. Deja los hallazgos en la PR como dice "Dónde queda la review".
+1. Before you open the diff, reconstruct the intent. Read the linked card or issue, the description, and the commit list. Write in two lines what the PR must do. If an agent wrote the PR, the description summarizes what it generated, not what was requested. It also tends to fall behind the latest commits: compare it with the commits.
+2. Read the full diff before you comment. Scope and hygiene are evaluated with the whole PR, not file by file. Read the contracts first (schemas, types, endpoints, migrations, config) and then the logic that uses them.
+3. Build the table of the author's decisions (see "Author's decisions") before you look for findings. Many serious findings are an implicit decision.
+4. Go through the categories and keep only real findings from the diff. The categories say what to look at. They do not oblige you to comment on something from each one.
+5. Verify each finding in the code before you report it. Open the full file, not only the hunk, and check whether the case is already handled. Report "does not handle case X" only after you confirm that there is no check for X. If the impact depends on real data, measure it with a read-only query and put the number in the finding.
+6. Discard what does not pass this filter: would a senior on the team comment on it, and would the reader change something in this PR? If not, leave it out.
+7. In every PR, also in a refactor, check "Unexpected regressions". If an agent wrote the PR, also check "Code written by agents".
+8. Load `bipbop-skills:code-principles` and apply its design checks to the diff.
+9. If the diff touches personal data, external providers, logs, retention or deletion, cookies, user registration, or AI flows, load `bipbop-skills:privacy-tyc-review` and apply it. Do the same if someone asks for a privacy or T&C review. If the diff touches none of that, do not load it.
+10. If the repository has ADRs, check each decision against the ADRs in force whose `paths` the diff touches (`bipbop-skills:adr`).
+11. Deliver a single report, even if the review combines several sets of guidelines. It is one list with a limit of 5 findings in total, without a section per set of guidelines. A problem that two sets of guidelines see is a single finding.
+12. Leave the findings on the PR as "Where the review goes" says.
 
-Los pasos 4 a 6 corren con subagentes, como dice "Cómo correr la review".
+Steps 4 to 6 run with subagents, as "How to run the review" says.
 
-## Cómo correr la review
+## How to run the review
 
-Para toda review, incluso si la haces sin subagentes, sigue las [etapas de búsqueda y verificación independiente](references/ejecucion.md). Si hay MCP de Paseo, lee también la [guía de Paseo](references/paseo.md).
+For every review, even if you do it without subagents, follow the [independent search and verification stages](references/ejecucion.md). If there is a Paseo MCP, also read the [Paseo guide](references/paseo.md).
 
-## Criterios de revisión
+## Review criteria
 
-Antes del paso 3, lee los [criterios de exclusión, decisiones del autor y regresiones](references/criterios.md). Pásalos a quienes revisen el diff.
+Before step 3, read the [criteria for exclusions, author's decisions, and regressions](references/criterios.md). Pass them to whoever reviews the diff.
 
-En cada review, aplica las [reglas de tamaño y división](references/alcance.md).
+In each review, apply the [size and splitting rules](references/alcance.md).
 
-## Formato del reporte
+## Report format
 
-Al ordenar los hallazgos y en el paso 11, usa el [formato del reporte](references/reporte.md) para la tabla y los hallazgos.
+When you sort the findings and in step 11, use the [report format](references/reporte.md) for the table and the findings.
 
-## Dónde queda la review
+## Where the review goes
 
-La review queda en la PR, no solo en el chat: lo que se acordó y no está en la PR se pierde.
+The review stays on the PR, not only in the chat: what was agreed and is not on the PR is lost.
 
-- **Autorevisión** (la llama `pr` antes de crear la PR): no hay PR todavía. Entrega el reporte a `pr` y no publiques nada.
-- **Modo automático** (un bot de review, sin una persona en la conversación): publica los hallazgos directamente. La tabla de decisiones va al inicio del comentario general de la review.
-- **Modo interactivo** (una persona revisa con el agente): muestra el reporte y acuerda qué se publica. Todo lo que se acuerda queda en la PR, también los puntos de "Para conversar" que la persona quiera subir. No publiques antes de ese acuerdo.
+- **Self-review** (`pr` calls it before it creates the PR): there is no PR yet. Deliver the report to `pr` and do not publish anything.
+- **Automatic mode** (a review bot, without a person in the conversation): publish the findings directly. The decision table goes at the start of the general review comment.
+- **Interactive mode** (a person reviews with the agent): show the report and agree on what gets published. Everything that is agreed stays on the PR, including the "Para conversar" points that the person wants to post. Do not publish before that agreement.
 
-Cómo publicar:
+How to publish:
 
-1. Publica cada hallazgo como comentario inline en su línea, con el mismo texto del reporte:
-   `gh api repos/<owner>/<repo>/pulls/<n>/comments -f commit_id=<head sha> -f path=<archivo> -F line=<línea> -f side=RIGHT -F body=@<archivo.md>`.
-   El `head sha` sale de `gh pr view <n> --json headRefOid`.
-2. GitHub solo acepta líneas que están en el diff. Si el problema está en un archivo que la PR no toca, ancla el comentario en la línea cambiada que lo provoca. En el cuerpo, nombra el `archivo:línea` del problema.
-3. Publica las preguntas sin línea propia en un comentario general (`gh pr comment <n> --body-file <archivo.md>`).
-4. Verifica cada publicación con la URL que devuelve la API y entrega las URLs a la persona.
-5. No apruebes ni pidas cambios (`--approve`, `--request-changes`) salvo que la persona lo pida. Los comentarios van sueltos o en una review de tipo comentario.
+1. Publish each finding as an inline comment on its line, with the same text as the report:
+   `gh api repos/<owner>/<repo>/pulls/<n>/comments -f commit_id=<head sha> -f path=<file> -F line=<line> -f side=RIGHT -F body=@<file.md>`.
+   The `head sha` comes from `gh pr view <n> --json headRefOid`.
+2. GitHub only accepts lines that are in the diff. If the problem is in a file that the PR does not touch, anchor the comment on the changed line that causes it. In the body, name the `file:line` of the problem.
+3. Publish questions without a line of their own in a general comment (`gh pr comment <n> --body-file <file.md>`).
+4. Verify each publication with the URL that the API returns and give the URLs to the person.
+5. Do not approve or request changes (`--approve`, `--request-changes`) unless the person asks for it. The comments go standalone or in a comment-type review.

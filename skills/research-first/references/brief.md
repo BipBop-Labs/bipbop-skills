@@ -1,6 +1,6 @@
-### 6. Destilar el brief
+### 6. Distill the brief
 
-Entrega a la persona un brief corto, en el idioma de la conversación, con esta estructura. Omite las secciones vacías.
+Give the person a short brief, in the language of the conversation, with this structure. Omit empty sections.
 
 ```markdown
 ## Brief: <tarea>
@@ -27,8 +27,8 @@ Entrega a la persona un brief corto, en el idioma de la conversación, con esta 
 **Preguntas abiertas y confianza:** qué no se pudo confirmar y cuánto confiar en el resto.
 ```
 
-Mantén separados los hechos y la recomendación. Las secciones del brief describen lo que encontraste. La decisión va en el paso 7.
-Cada viñeta cabe en una línea. Quita lo que no cambia el resultado.
-Aplica una práctica de empresas grandes solo si el problema que esa práctica resuelve existe a la escala de la persona.
+Keep the facts and the recommendation separate. The sections of the brief describe what you found. The decision goes in step 7.
+Each bullet fits on one line. Remove what does not change the result.
+Apply a large-company practice only if the problem that practice solves exists at the person's scale.
 
-Criterio de término: cada requisito tiene un enlace a su fuente primaria, y cada afirmación del brief tiene una fuente citada.
+Done when: each requirement has a link to its primary source, and each claim in the brief has a cited source.

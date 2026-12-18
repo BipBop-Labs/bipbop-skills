@@ -1,43 +1,43 @@
 ---
 name: ui-critique
-description: Critica una interfaz que ya existe (una pantalla, un mock o una PR con cambios visibles) con tres revisores aislados (usabilidad, evidencia en el navegador y olfato de slop) y entrega un reporte con prioridades. Úsala cuando digan "critica esta pantalla", "revisa el diseño", "¿es accesible?", "¿rompe el manual?", "¿se ve hecho por IA?", o antes de abrir una PR que cambia la interfaz. Para diseñar algo nuevo, usa ui-design.
+description: Critique an interface that already exists (a screen, a mock, or a PR with visible changes) with three isolated reviewers (usability, evidence in the browser, and slop smell) and deliver a prioritized report. Use when the user says "critica esta pantalla", "revisa el diseño", "¿es accesible?", "¿rompe el manual?", "¿se ve hecho por IA?", or before opening a PR that changes the interface. To design something new, use ui-design.
 ---
 
-# Crítica de interfaces
+# Interface critique
 
-## 1. Fijar el objetivo
+## 1. Set the target
 
-- Define qué se revisa: una URL, una ruta local, un mock o los archivos de interfaz del diff. Si son varias pantallas, elige de una a cinco que las representen.
-- Encuentra el design system del proyecto como en el paso 1 de `ui-design`. De ahí salen las reglas del manual y las personas. Si no define personas, usa las de [references/rubrica.md](references/rubrica.md).
-- Si la app corre en local, levántala antes de lanzar los revisores.
+- Define what is reviewed: a URL, a local path, a mock, or the interface files in the diff. If there are several screens, choose one to five that represent them.
+- Find the project's design system as in step 1 of `ui-design`. The manual's rules and the personas come from there. If it does not define personas, use the ones in [references/rubrica.md](references/rubrica.md).
+- If the app runs locally, start it before you launch the reviewers.
 
-## 2. Tres revisores aislados
+## 2. Three isolated reviewers
 
-Lanza tres subagentes en paralelo. Ninguno ve el trabajo de los otros. Cada uno recibe solo el objetivo, la ruta del design system y su pauta; nunca la intención del autor ni tu opinión.
+Launch three subagents in parallel. None of them sees the others' work. Each one receives only the target, the path of the design system, and its guidelines; never the author's intent or your opinion.
 
-Si el MCP de Paseo está disponible, lanza los revisores en otra familia de proveedores distinta a la del orquestador y del autor. Usa el flujo de [../pr-review/references/paseo.md](../pr-review/references/paseo.md) para elegir proveedor, restringir a solo análisis y archivar cada subagente.
+If the Paseo MCP is available, launch the reviewers in a provider family different from that of the orchestrator and the author. Use the flow in [../pr-review/references/paseo.md](../pr-review/references/paseo.md) to choose a provider, restrict to analysis only, and archive each subagent.
 
-| Revisor | Qué hace | Qué entrega |
+| Reviewer | What it does | What it delivers |
 | --- | --- | --- |
-| **A. Usabilidad** | Lee el código y mira la pantalla. Pone nota de 0 a 4 a las 10 heurísticas de Nielsen ([rubrica.md](references/rubrica.md)). Revisa la carga cognitiva: decisiones con más de cuatro opciones a la vista y datos que hay que recordar entre pantallas. Recorre la pantalla como cada persona. | Notas, de tres a cinco problemas y dos o tres aciertos. |
-| **B. Evidencia** | Abre la pantalla en el navegador, a escritorio y a 390px. Corre axe-core en la página. Recorre todo con Tab y prueba el foco y Escape. Mide el contraste de los pares reales. Compara cada color, tamaño y componente con el design system y revisa [oficio.md](../ui-design/references/oficio.md). | Cada hallazgo con la regla que rompe y dónde está (archivo y línea, o selector), más lo que no pudo comprobar. |
-| **C. Olfato** | Mira solo pantallazos y los textos visibles, sin leer el código. Pasa [criterio.md](../ui-design/references/criterio.md) señal por señal. Se pregunta si la pantalla podría ser de cualquier otro producto sin cambiar nada. | Cada señal encontrada, con la cita exacta del texto o la zona del pantallazo. |
+| **A. Usability** | Reads the code and looks at the screen. Scores Nielsen's 10 heuristics from 0 to 4 ([rubrica.md](references/rubrica.md)). Reviews cognitive load: decisions with more than four options in view and data that must be remembered between screens. Walks through the screen as each persona. | Scores, three to five problems, and two or three things done well. |
+| **B. Evidence** | Opens the screen in the browser, at desktop width and at 390px. Runs axe-core on the page. Goes through everything with Tab and tests focus and Escape. Measures the contrast of the real pairs. Compares each color, size, and component with the design system and checks [oficio.md](../ui-design/references/oficio.md). | Each finding with the rule it breaks and where it is (file and line, or selector), plus what it could not check. |
+| **C. Smell** | Looks only at screenshots and the visible text, without reading the code. Goes through [criterio.md](../ui-design/references/criterio.md) signal by signal. Asks whether the screen could belong to any other product without changing anything. | Each signal found, with the exact quote of the text or the area of the screenshot. |
 
-El olfato va aparte porque un revisor de usabilidad se concentra en los flujos y deja pasar el gusto. Aislado, no se diluye.
+Smell is separate because a usability reviewer concentrates on the flows and lets taste slip by. Isolated, it does not get diluted.
 
-Si no hay herramienta de subagentes, corre los tres uno tras otro en este contexto, cierra cada uno antes de empezar el siguiente y pon en la primera línea del reporte: "Crítica en un solo contexto: los revisores no fueron independientes".
+If there is no subagent tool, run the three one after another in this context, close each one before you start the next, and put this in the first line of the report: "Crítica en un solo contexto: los revisores no fueron independientes".
 
-## 3. Síntesis
+## 3. Synthesis
 
-Arma un solo reporte, no tres pegados:
+Build a single report, not three pasted together:
 
-1. La nota de Nielsen sobre lo que aplica (por ejemplo 28/40) y su banda.
-2. Los hallazgos de P0 a P3 ([rubrica.md](references/rubrica.md)). Cada uno con qué es, dónde está, qué revisor lo vio, la regla o fuente y el arreglo propuesto. Cuando dos revisores coinciden, dilo: es la señal más fuerte.
-3. De dos a tres cosas que funcionan.
-4. Lo que no se pudo verificar.
+1. The Nielsen score over what applies (for example 28/40) and its band.
+2. The findings from P0 to P3 ([rubrica.md](references/rubrica.md)). Each one with what it is, where it is, which reviewer saw it, the rule or source, and the proposed fix. When two reviewers agree, say so: it is the strongest signal.
+3. Two to three things that work.
+4. What could not be verified.
 
-Deja fuera los hallazgos que dependen de un escenario improbable. Termina preguntando qué arreglar y no arregles nada sin que lo pidan.
+Leave out findings that depend on an unlikely scenario. End by asking what to fix, and do not fix anything without being asked.
 
-## 4. Cerrar el ciclo
+## 4. Close the loop
 
-Si la persona marca algo que ningún revisor vio, propone agregarlo a [criterio.md](../ui-design/references/criterio.md) con un ejemplo.
+If the person points out something that no reviewer saw, propose adding it to [criterio.md](../ui-design/references/criterio.md) with an example.

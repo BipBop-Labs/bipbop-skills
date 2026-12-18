@@ -1,31 +1,31 @@
-## Rama base
+## Base branch
 
-La rama base depende de dos datos:
+The base branch depends on two facts:
 
-- La rama en la que estás.
-- Si el repositorio tiene una rama de integración.
+- The branch you are on.
+- Whether the repository has an integration branch.
 
-La rama de integración es `stg` (o `staging`) cuando existe en el remoto.
-Revisa el remoto con `git ls-remote --exit-code --heads origin stg`.
-No uses la copia local, porque puede ser de una rama que alguien ya borró.
-Obtén la rama por defecto del repositorio con `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
-Normalmente es `main`, pero no lo asumas.
+The integration branch is `stg` (or `staging`) when it exists on the remote.
+Check the remote with `git ls-remote --exit-code --heads origin stg`.
+Do not use the local copy, because it can be from a branch that someone already deleted.
+Get the default branch of the repository with `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
+It is normally `main`, but do not assume it.
 
-**En una rama de trabajo**, apunta el PR a la rama de integración si existe. Si no existe, apunta el PR a la rama por defecto.
-En un repositorio con `stg`, el equipo integra y prueba el trabajo en `stg` antes de producción.
-Un PR de una rama de trabajo directo a `main` salta ese paso, aunque `main` sea la rama por defecto en GitHub.
+**On a work branch**, point the PR to the integration branch if it exists. If it does not exist, point the PR to the default branch.
+In a repository with `stg`, the team integrates and tests the work in `stg` before production.
+A PR from a work branch directly to `main` skips that step, even if `main` is the default branch on GitHub.
 
-**En la rama de integración**, el pedido puede significar dos cosas. El contexto casi siempre dice cuál.
+**On the integration branch**, the request can mean two things. The context almost always says which one.
 
-- **Trabajo hacia `stg`.** La persona habla de un cambio concreto. Además, `stg` tiene commits locales que no están en `origin/stg`, o tiene cambios sin commitear. Crea una rama desde donde estás con `git switch -c <rama>`. La rama nueva se lleva esos commits. Abre el PR de esa rama a `stg`.
-- **Promoción a producción.** La persona habla de publicar, liberar, promover o "pasar a producción". Además, `stg` está igual que `origin/stg` y va por delante de la rama por defecto. Abre el PR de `stg` a la rama por defecto, sin crear una rama. En la descripción, resume todo lo que entra a producción (`git log origin/<defecto>..origin/stg`).
-- **Señales insuficientes o contradictorias.** Por ejemplo, la persona pide "el PR" a secas, `stg` tiene commits sin subir y además va por delante de `main`. Pregunta cuál de los dos PR quiere antes de empujar nada. Si eliges por tu cuenta, puedes publicar a producción trabajo que solo necesitaba revisión, o esconder un release dentro de una rama de trabajo.
+- **Work into `stg`.** The person talks about a specific change. Also, `stg` has local commits that are not in `origin/stg`, or it has uncommitted changes. Create a branch from where you are with `git switch -c <branch>`. The new branch takes those commits with it. Open the PR from that branch to `stg`.
+- **Promotion to production.** The person talks about publishing, releasing, promoting, or "pasar a producción". Also, `stg` is the same as `origin/stg` and is ahead of the default branch. Open the PR from `stg` to the default branch, without creating a branch. In the description, summarize everything that enters production (`git log origin/<default>..origin/stg`).
+- **Insufficient or contradictory signals.** For example, the person asks for just "el PR", `stg` has unpushed commits, and it is also ahead of `main`. Ask which of the two PRs the person wants before you push anything. If you choose on your own, you can publish to production work that only needed review, or hide a release inside a work branch.
 
-**En la rama por defecto**, trata el pedido como trabajo nuevo: crea una rama desde ahí y aplica la regla de las ramas de trabajo.
+**On the default branch**, treat the request as new work: create a branch from there and apply the rule for work branches.
 
-Si la persona nombra la base ("ábrelo contra `main`", "esto es un hotfix a producción"), usa esa base.
-Las reglas anteriores dan el valor por defecto, no una restricción.
-Si la persona no nombra la base, no tomes la base de la documentación del repositorio ni de PRs anteriores cuando contradicen esta regla.
-En ese caso, informa la contradicción y pregunta.
+If the person names the base ("ábrelo contra `main`", "esto es un hotfix a producción"), use that base.
+The rules above give the default value, not a restriction.
+If the person does not name the base, do not take the base from the repository documentation or from earlier PRs when they contradict this rule.
+In that case, report the contradiction and ask.
 
-En un stack, la base es la rama de la PR anterior.
+In a stack, the base is the branch of the previous PR.

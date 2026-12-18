@@ -1,4 +1,4 @@
-# Descripción de la PR
+# PR description
 
 ````markdown
 **Target:** `<rama-base>`
@@ -37,13 +37,13 @@
 ```
 ````
 
-Una persona lee el cuerpo en un minuto: menos de 40 líneas con texto, con las secciones en este orden. Cada bullet y cada celda es una frase de 30 palabras o menos. Un dato va en una sola sección. Omite las secciones vacías.
+A person reads the body in one minute: fewer than 40 lines with text, with the sections in this order. Each bullet and each cell is one sentence of 30 words or fewer. A fact goes in only one section. Omit empty sections.
 
-- **Why** y **What changed**: máximo 2 frases en Why y 3 en What changed. Sin bullets, sin lista de commits y sin recorrido por archivos. En un stack, la primera línea de Why dice `Stacked sobre #N <rama>`.
-- **Scope**: lo que quedó fuera del alcance y lo que entró sin que la persona lo pida. Una decisión con una alternativa descartada va en Tradeoffs.
-- **Tradeoffs**: la tabla "Decisiones del autor" que entregó `pr-review` en la sección 1, actualizada con los cambios del loop.
-- **Blast Radius**: máximo 3 líneas con lo que una regla de CI no puede juzgar: un patrón nuevo donde el repo ya tiene otro, lógica que repite algo que ya existe, o un cambio en un límite entre módulos, en el modelo de datos o en una interfaz pública. Cada línea dice qué otra parte del sistema depende de eso. Si el cambio toca o contradice un ADR, cita su ID.
-- **Verification**: pasos que cubren los flujos afectados. Marca una casilla solo si ejecutaste ese paso. Si un test falla, dilo aquí. Un cambio de UI lleva pantallazos de antes y después, que no cuentan en el tope de líneas. Para cambios de un agente LLM, escribe preguntas concretas con la respuesta esperada.
-- **Open Findings**: si quedaron hallazgos del diff sin arreglar (incluidos `nitpick` fuera del loop), agrega `## Open Findings` después de Verification, con el mismo texto del reporte.
-- **Self-review**: el historial de la autorevisión, para que quien revise después (persona o agente) no repita hallazgos ya resueltos ni reabra decisiones ya tomadas. Una fila por hallazgo de cada vuelta, incluidos `question` y decisiones implícitas. Los hallazgos abiertos van en Open Findings y no se repiten aquí. Va dentro de `<details>` y no cuenta en el tope de líneas. Se omite si el loop no corrió.
-- **Resumen para el cliente** (español): dentro de un bloque de código, para copiar y pegar. Solo cambios que la persona usuaria ve, en lenguaje simple. El título queda en español aunque el resto esté en inglés.
+- **Why** and **What changed**: maximum 2 sentences in Why and 3 in What changed. No bullets, no commit list, and no file-by-file tour. In a stack, the first line of Why says `Stacked sobre #N <branch>`.
+- **Scope**: what was left out of scope and what went in without the person asking for it. A decision with a discarded alternative goes in Tradeoffs.
+- **Tradeoffs**: the "Decisiones del autor" table that `pr-review` delivered in section 1, updated with the changes from the loop.
+- **Blast Radius**: maximum 3 lines with what a CI rule cannot judge: a new pattern where the repo already has another one, logic that repeats something that already exists, or a change in a boundary between modules, in the data model, or in a public interface. Each line says which other part of the system depends on that. If the change touches or contradicts an ADR, cite its ID.
+- **Verification**: steps that cover the affected flows. Check a box only if you ran that step. If a test fails, say so here. A UI change has before and after screenshots, which do not count toward the line limit. For changes to an LLM agent, write specific questions with the expected answer.
+- **Open Findings**: if findings from the diff were left unfixed (including `nitpick` items outside the loop), add `## Open Findings` after Verification, with the same text as the report.
+- **Self-review**: the history of the self-review, so that whoever reviews later (person or agent) does not repeat findings that are already resolved or reopen decisions that are already made. One row per finding from each round, including `question` items and implicit decisions. Open findings go in Open Findings and are not repeated here. It goes inside `<details>` and does not count toward the line limit. It is omitted if the loop did not run.
+- **Resumen para el cliente** (Spanish): inside a code block, for copy and paste. Only changes that the user sees, in simple language. The title stays in Spanish even if the rest is in English.

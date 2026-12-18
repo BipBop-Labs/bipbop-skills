@@ -1,14 +1,14 @@
-### 4. Evaluar las fuentes
+### 4. Evaluate the sources
 
-- **Jerarquía.** Ley, norma o documentación oficial > guía del regulador > artículos de expertos > blogs, foros y contenido de vendors. Un blog es solo una pista hacia la fuente primaria. No adoptes el primer resultado de búsqueda sin buscar una fuente mejor.
-- **Lectura lateral.** Antes de confiar en una página, mira qué dicen otros de esa página o de quien la publica.
-- **Rastrea la afirmación.** Cuando un dato importa (una multa, un plazo, un límite, una versión), llega hasta el texto original.
-- **Fecha y versión.** Anota la fecha de publicación o de revisión de cada fuente. Anota si la fuente aplica a la versión o al año vigente.
-- **Jurisdicción.** Confirma la jurisdicción y el tipo de mensaje antes de citar una ley. Ejemplo de error: GDPR para un correo entre dos empresas chilenas, o CAN-SPAM para un aviso transaccional. Si la jurisdicción es incierta, dilo.
-- **Granjas de contenido.** Desconfía de listicles sin autor ni fecha, de páginas que repiten lo mismo que otras diez y de texto genérico generado en masa.
+- **Hierarchy.** Law, norm, or official documentation > regulator's guide > expert articles > blogs, forums, and vendor content. A blog is only a lead toward the primary source. Do not adopt the first search result without looking for a better source.
+- **Lateral reading.** Before you trust a page, check what others say about that page or about who publishes it.
+- **Trace the claim.** When a piece of data matters (a fine, a deadline, a limit, a version), go all the way to the original text.
+- **Date and version.** Record the publication or revision date of each source. Record whether the source applies to the current version or year.
+- **Jurisdiction.** Confirm the jurisdiction and the type of message before you cite a law. Example of an error: GDPR for an email between two Chilean companies, or CAN-SPAM for a transactional notice. If the jurisdiction is uncertain, say so.
+- **Content farms.** Distrust listicles without an author or date, pages that repeat the same thing as ten others, and generic mass-generated text.
 
-Clasifica cada hallazgo en una de tres categorías:
+Classify each finding in one of three categories:
 
-- **Requisito:** obligatorio por ley, norma o contrato. Necesita fuente primaria. Si tiene consecuencias legales o de seguridad, necesita también una confirmación independiente.
-- **Consenso:** varias fuentes independientes y confiables coinciden.
-- **Opinión:** una sola fuente, o fuentes que discrepan. Sirve como idea, no como regla.
+- **Requirement:** mandatory by law, norm, or contract. It needs a primary source. If it has legal or security consequences, it also needs an independent confirmation.
+- **Consensus:** several independent and reliable sources agree.
+- **Opinion:** a single source, or sources that disagree. It is useful as an idea, not as a rule.

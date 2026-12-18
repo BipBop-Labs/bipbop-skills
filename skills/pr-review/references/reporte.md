@@ -1,26 +1,26 @@
-## Formato del reporte
+## Report format
 
-El reporte tiene hasta tres partes, en este orden. No escribas las partes vacías.
+The report has up to three parts, in this order. Do not write empty parts.
 
-1. **Decisiones del autor**: tabla `Decisión | Explícita/Implícita | Comentario`, solo con las que cambian comportamiento, contrato o datos. Máximo 6 filas. Omítela si la PR no toma decisiones de ese tipo.
-2. **Hallazgos**: máximo 5 por PR, ordenados por gravedad. Si hay más, reporta los 5 más graves.
-3. **Para conversar**: máximo 3 preguntas de diseño o de producto que no bloquean y que vale la pena hablar con el autor. Solo en modo interactivo (ver "Dónde queda la review").
+1. **Decisiones del autor**: table `Decisión | Explícita/Implícita | Comentario`, only with the ones that change behavior, contract, or data. Maximum 6 rows. Omit it if the PR does not make decisions of that type.
+2. **Hallazgos**: maximum 5 per PR, sorted by severity. If there are more, report the 5 most serious.
+3. **Para conversar**: maximum 3 design or product questions that do not block and that are worth discussing with the author. Only in interactive mode (see "Where the review goes").
 
-Cada hallazgo usa [Conventional Comments](https://conventionalcomments.org/):
+Each finding uses [Conventional Comments](https://conventionalcomments.org/):
 
 ```
 **<label> (<blocking|non-blocking>):** `archivo.py:123`: qué está mal, en una frase.
 Por qué importa aquí, en una frase. Qué hacer, en una frase o un snippet.
 ```
 
-- Labels: `issue` (algo está mal), `question` (no se puede decidir sin el autor, o es una decisión de producto), `suggestion` (cambio concreto propuesto), `nitpick` (menor, siempre `non-blocking`). No uses `praise`.
-- `(blocking)`: bug, dato corrupto, seguridad, o rompe una regla de la pauta con una consecuencia concreta.
-- `(non-blocking)`: rompe una regla de la pauta, pero la PR se puede mergear igual.
+- Labels: `issue` (something is wrong), `question` (it cannot be decided without the author, or it is a product decision), `suggestion` (specific proposed change), `nitpick` (minor, always `non-blocking`). Do not use `praise`.
+- `(blocking)`: bug, corrupt data, security, or it breaks a rule of the guidelines with a specific consequence.
+- `(non-blocking)`: it breaks a rule of the guidelines, but the PR can be merged anyway.
 
-Sin encabezados por categoría, sin saludo, sin intro, sin firma y sin cierre "En general, la PR...". Cita la regla de la pauta solo si no es obvia. Un problema que se repite en varios archivos es un hallazgo con todas las ubicaciones.
+No headings per category, no greeting, no intro, no signature, and no "En general, la PR..." closing. Cite the rule of the guidelines only if it is not obvious. A problem that repeats in several files is one finding with all the locations.
 
-Si no hay hallazgos ni decisiones implícitas, el reporte completo es una línea:
+If there are no findings or implicit decisions, the full report is one line:
 
 > Sin comentarios: revisé el diff contra la pauta de review.
 
-Tono: directo y breve. Una pregunta ("¿por qué necesitamos esto?") es un comentario válido cuando el código no se explica solo.
+Tone: direct and brief. A question ("¿por qué necesitamos esto?") is a valid comment when the code does not explain itself.

@@ -1,41 +1,41 @@
-# Pauta de la crítica
+# Critique guidelines
 
-## Heurísticas de Nielsen
+## Nielsen's heuristics
 
-Cada heurística lleva una nota de 0 a 4. Un 4 es excelente de verdad, no "suficiente". Si una heurística no aplica a la pantalla (por ejemplo, la ayuda en una página pública), escribe `n/a` con el motivo y saca el máximo sobre las que sí aplican.
+Each heuristic gets a score from 0 to 4. A 4 is truly excellent, not "good enough". If a heuristic does not apply to the screen (for example, help on a public page), write `n/a` with the reason and calculate the maximum over the ones that do apply.
 
-| # | Heurística | Qué mirar |
+| # | Heuristic | What to look at |
 | --- | --- | --- |
-| 1 | Visibilidad del estado del sistema | ¿La persona sabe qué está pasando: carga, guardado, progreso, dónde está? |
-| 2 | Coincidencia con el mundo real | ¿Usa las palabras y el orden de la persona, no los del sistema? |
-| 3 | Control y libertad | ¿Puede deshacer, cancelar y salir sin perder trabajo? |
-| 4 | Consistencia y estándares | ¿Se comporta como el resto del producto y como los sitios que la persona ya conoce? |
-| 5 | Prevención de errores | ¿El diseño evita el error antes de que pase (límites, confirmaciones, valores por defecto)? |
-| 6 | Reconocer antes que recordar | ¿Las opciones y los datos están a la vista cuando se necesitan? |
-| 7 | Flexibilidad y eficiencia | ¿Quien la usa todos los días tiene atajos y acciones en lote? |
-| 8 | Diseño estético y minimalista | ¿Cada elemento se gana su lugar? ¿Hay relleno? |
-| 9 | Recuperarse de errores | ¿El error dice qué pasó, por qué y qué hacer, en palabras simples? |
-| 10 | Ayuda y documentación | ¿La ayuda está donde se necesita, sin que haya que buscarla? |
+| 1 | Visibility of system status | Does the person know what is happening: loading, saving, progress, where they are? |
+| 2 | Match with the real world | Does it use the person's words and order, not the system's? |
+| 3 | Control and freedom | Can they undo, cancel, and leave without losing work? |
+| 4 | Consistency and standards | Does it behave like the rest of the product and like the sites the person already knows? |
+| 5 | Error prevention | Does the design prevent the error before it happens (limits, confirmations, default values)? |
+| 6 | Recognition rather than recall | Are the options and the data in view when they are needed? |
+| 7 | Flexibility and efficiency | Does someone who uses it every day have shortcuts and batch actions? |
+| 8 | Aesthetic and minimalist design | Does each element earn its place? Is there filler? |
+| 9 | Recovery from errors | Does the error say what happened, why, and what to do, in simple words? |
+| 10 | Help and documentation | Is the help where it is needed, without having to look for it? |
 
-Notas: 0, ausente o roto. 1, problemas graves. 2, parcial. 3, bien con detalles. 4, excelente.
+Scores: 0, absent or broken. 1, serious problems. 2, partial. 3, good with minor issues. 4, excellent.
 
-Bandas sobre el porcentaje del máximo aplicable: 90% o más es excelente, 70% bueno, 50% aceptable, 30% pobre y bajo 30% crítico. Casi todas las interfaces reales quedan entre 50% y 80%.
+Bands over the percentage of the applicable maximum: 90% or more is excellent, 70% good, 50% acceptable, 30% poor, and below 30% critical. Almost all real interfaces fall between 50% and 80%.
 
-## Severidad
+## Severity
 
-| Nivel | Significa |
+| Level | Meaning |
 | --- | --- |
-| P0 | Bloquea: la persona no puede terminar la tarea, pierde datos o queda fuera por accesibilidad. |
-| P1 | Cuesta mucho: la tarea sale, pero con errores, dudas o pasos de más. Rompe el manual de forma visible. |
-| P2 | Molesta: inconsistencias, textos o detalles que restan confianza. Señales de "hecho por IA". |
-| P3 | Pulido: mejoras que nadie echaría de menos hoy. |
+| P0 | Blocks: the person cannot finish the task, loses data, or is shut out by accessibility. |
+| P1 | Costs a lot: the task gets done, but with errors, doubts, or extra steps. Visibly breaks the manual. |
+| P2 | Annoys: inconsistencies, text, or details that reduce trust. "Made by AI" signals. |
+| P3 | Polish: improvements that nobody would miss today. |
 
-## Personas por defecto
+## Default personas
 
-Úsalas solo si el design system del proyecto no define las suyas. Elige las dos o tres que más importan para la pantalla.
+Use them only if the project's design system does not define its own. Choose the two or three that matter most for the screen.
 
-- **Experta con apuro:** usa la herramienta todos los días y quiere atajos, teclado y cero pasos de más.
-- **Primera vez:** no conoce el producto ni su vocabulario. Llega sin contexto.
-- **Usa teclado o lector de pantalla:** no ve el hover ni distingue colores.
-- **Desde el teléfono:** llegó por un link compartido, con una mano, poca paciencia y quizás mala conexión.
-- **Prueba los bordes:** pega textos larguísimos, deja campos vacíos y aprieta dos veces el mismo botón.
+- **Expert in a hurry:** uses the tool every day and wants shortcuts, keyboard, and zero extra steps.
+- **First time:** does not know the product or its vocabulary. Arrives without context.
+- **Uses a keyboard or screen reader:** does not see hover or distinguish colors.
+- **On the phone:** arrived through a shared link, with one hand, little patience, and maybe a bad connection.
+- **Tests the edges:** pastes very long text, leaves fields empty, and presses the same button twice.

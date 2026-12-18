@@ -1,56 +1,56 @@
-# Piso de oficio
+# Craft floor
 
-Lo mínimo que toda interfaz cumple, sea cual sea la marca. Si el design system del proyecto define algo distinto, manda el design system.
+The minimum that every interface meets, whatever the brand. If the project's design system defines something different, the design system wins.
 
-## Componentes
+## Components
 
-- Cada control interactivo tiene todos sus estados: normal, hover, foco visible, activo, deshabilitado, cargando y error, más seleccionado cuando aplica. Un componente que solo tiene el estado de reposo no está terminado.
-- Los botones se ordenan por importancia (primario, secundario, terciario), no se pintan por significado. Hay una sola acción primaria por superficie.
-- Una acción destructiva nombra la acción completa ("Eliminar proyecto", nunca "Confirmar") y deja el foco en cancelar.
+- Each interactive control has all its states: normal, hover, visible focus, active, disabled, loading, and error, plus selected when it applies. A component that has only the resting state is not finished.
+- Buttons are ordered by importance (primary, secondary, tertiary), not colored by meaning. There is only one primary action per surface.
+- A destructive action names the full action ("Eliminar proyecto", never "Confirmar") and leaves the focus on cancel.
 
-## Formularios
+## Forms
 
-- El label va visible encima del campo. El placeholder muestra el formato y no reemplaza al label.
-- El error va bajo el campo, dice qué pasó y qué hacer, y conserva lo que la persona escribió.
-- Cada campo usa su tipo de input (`email`, `tel`, `number`) para que el teléfono muestre el teclado correcto.
-- La validación corre al salir del campo, no con cada tecla.
+- The label is visible above the field. The placeholder shows the format and does not replace the label.
+- The error goes under the field, says what happened and what to do, and keeps what the person typed.
+- Each field uses its input type (`email`, `tel`, `number`) so that the phone shows the correct keyboard.
+- Validation runs when the person leaves the field, not on every keystroke.
 
-## Tablas
+## Tables
 
-- El texto se alinea a la izquierda. Los números van a la derecha y con `tabular-nums`.
-- El encabezado queda fijo en tablas largas. Los separadores son suaves.
-- Las acciones de una fila se pueden alcanzar con el teclado, no solo con el hover.
+- Text is left-aligned. Numbers go on the right and with `tabular-nums`.
+- The header stays fixed in long tables. Separators are subtle.
+- The actions of a row can be reached with the keyboard, not only with hover.
 
-## Estados de página
+## Page states
 
-- **Carga:** si la espera pasa de unos 300 ms, muestra qué se está cargando.
-- **Vacío:** una frase con qué es y qué hacer, sin disculpas.
-- **Error:** qué pasó, por qué y qué hacer. Nunca culpa al usuario.
+- **Loading:** if the wait is longer than about 300 ms, show what is loading.
+- **Empty:** one sentence with what it is and what to do, without apologies.
+- **Error:** what happened, why, and what to do. It never blames the user.
 
 ## Layout
 
-- El espaciado sale de una escala. Es apretado dentro de un grupo y holgado entre grupos.
-- Las columnas de lectura tienen de 60 a 75 caracteres por línea.
-- La densidad depende del tipo de pantalla: una herramienta de trabajo admite más que una página pública.
+- Spacing comes from a scale. It is tight inside a group and loose between groups.
+- Reading columns have 60 to 75 characters per line.
+- Density depends on the type of screen: a work tool allows more than a public page.
 
-## Movimiento
+## Motion
 
-- El movimiento solo comunica un cambio de estado.
-- Dura menos de 300 ms, con easing de salida. Anima solo `transform` y `opacity`.
-- `prefers-reduced-motion` apaga toda animación propia.
-- Nada se anima en una acción que se repite muchas veces.
+- Motion only communicates a change of state.
+- It lasts less than 300 ms, with ease-out easing. Animate only `transform` and `opacity`.
+- `prefers-reduced-motion` turns off all custom animation.
+- Nothing is animated in an action that is repeated many times.
 
-## Teléfono
+## Phone
 
-- La pantalla funciona a 390px sin scroll horizontal.
-- Los objetivos táctiles miden al menos 24px, y 44px es lo recomendable.
-- Los inputs usan letra de 16px o más para que iOS no haga zoom.
-- Los diálogos pasan a una hoja que sube desde abajo.
+- The screen works at 390px without horizontal scroll.
+- Touch targets measure at least 24px, and 44px is recommended.
+- Inputs use 16px type or larger so that iOS does not zoom in.
+- Dialogs become a sheet that slides up from the bottom.
 
-## Accesibilidad (WCAG 2.2 AA)
+## Accessibility (WCAG 2.2 AA)
 
-- El texto tiene un contraste de 4.5:1, y los componentes y el texto grande de 3:1.
-- El foco siempre es visible y todo se puede usar con el teclado.
-- Los botones con solo un ícono llevan `aria-label`. Los íconos decorativos llevan `aria-hidden`.
-- El color nunca es la única señal.
-- Errores con `role="alert"`, diálogos con `role="dialog"` y foco atrapado, y barras con `role="progressbar"` y sus valores.
+- Text has a contrast of 4.5:1, and components and large text 3:1.
+- Focus is always visible and everything can be used with the keyboard.
+- Icon-only buttons have `aria-label`. Decorative icons have `aria-hidden`.
+- Color is never the only signal.
+- Errors with `role="alert"`, dialogs with `role="dialog"` and trapped focus, and bars with `role="progressbar"` and their values.
