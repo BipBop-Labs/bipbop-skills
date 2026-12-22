@@ -1,6 +1,6 @@
 #### Buscar en código abierto
 
-Haz esta búsqueda cuando la tarea produce código, o un artefacto que otros publican como archivo (configuraciones, plantillas, workflows, políticas en repositorios).
+Haz esta búsqueda cuando la tarea produce código, cuando buscas algo que reutilizar, o cuando produces un artefacto que otros publican como archivo (configuraciones, plantillas, workflows, políticas en repositorios).
 Busca cómo está hecho en proyectos reales, no solo cómo lo describen:
 
 - **Dónde buscar:**
@@ -9,8 +9,8 @@ Busca cómo está hecho en proyectos reales, no solo cómo lo describen:
   - Suma Sourcegraph y los registros de paquetes del stack (npm, PyPI, crates.io, pkg.go.dev, deps.dev).
   - Busca código literal (nombres de API, mensajes de error, nombres de archivo de configuración, la firma que tendría la solución), no palabras clave como "best practices".
 - **Resúmenes generados.** DeepWiki, Context7 y herramientas parecidas solo dan pistas. Cita el archivo real, no el resumen.
-- **Qué elegir:** 2 a 4 proyectos con actividad reciente, adopción real y un contexto parecido al del paso 1 (mismo lenguaje, escala comparable).
-  - Para juzgar si un proyecto está mantenido, mira los commits y releases recientes, los issues con respuesta y su OpenSSF Scorecard (scorecard.dev), si existe.
+- **Qué elegir:** hasta 4 proyectos que pasen el [filtro de repos](filtro-de-repos.md) y tengan un contexto parecido al del paso 1 (mismo lenguaje, escala comparable).
+  - Entre los que pasan, prefiere los que tienen releases recientes, issues con respuesta y un buen OpenSSF Scorecard (scorecard.dev), si existe.
   - Confirma que el ejemplo usa la misma versión mayor del stack.
   - Prefiere un proyecto grande y mantenido a muchos repos de ejemplo.
 - **Qué leer:** el código que resuelve el problema, sus tests y los issues o PRs que lo cambiaron, no solo el README.
@@ -21,4 +21,4 @@ Busca cómo está hecho en proyectos reales, no solo cómo lo describen:
   - Prefiere leer los archivos por la web o por `raw.githubusercontent.com`.
   - Si necesitas clonar, haz un clon superficial (`--depth 1`) en un directorio temporal. No corras sus scripts, hooks, instaladores ni pasos de setup.
 
-Una librería mantenida que resuelve el problema completo es un hallazgo en sí. Ponla como opción en el brief antes de escribir una solución propia.
+Una librería que pasa el filtro y resuelve el problema completo es un hallazgo en sí. Ponla como opción en el brief antes de escribir una solución propia.

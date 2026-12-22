@@ -44,7 +44,7 @@ Estas listas son para el paso 3 de la skill. No cubras cada ítem: elige los que
 
 - La documentación oficial y el changelog de la versión que usa el proyecto, no de la última versión.
 - OWASP (Cheat Sheets y ASVS) para todo lo que toca autenticación, entrada de usuarios, secretos o permisos.
-- Una librería mantenida que ya resuelve el problema, si existe: actividad reciente, licencia y adopción.
+- Una librería que ya resuelve el problema y pasa el [filtro de repos](filtro-de-repos.md), si existe.
 - Lo que el propio repositorio ya hace en casos parecidos. Busca esto antes que en internet.
 
 **Errores comunes:**
