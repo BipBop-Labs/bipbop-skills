@@ -14,7 +14,7 @@ Entrega a la persona un brief corto, en el idioma de la conversación, con esta 
 - <práctica>. Por qué existe. <enlace a la fuente>
 
 **Implementaciones similares**
-- <proyecto>: qué enfoque usa y qué casos borde cubre. <enlace al archivo o PR>
+- <proyecto> (<estrellas>, desde <año>, último commit <fecha>): qué enfoque usa y qué casos borde cubre. <enlace al archivo o PR>
 
 **Opciones** (solo si hay una decisión de diseño)
 | Opción | A favor | En contra |
