@@ -50,6 +50,7 @@ gh api 'repos/OWNER/REPO/commits?per_page=100' --jq '.[].commit.committer.date[:
 ```
 
 El segundo comando cuenta los últimos 100 commits por mes. Úsalo para el historial.
+Si `totalCount` es mucho mayor que 100, el repo es muy activo. En ese caso, 100 commits en un solo mes no son una carga única.
 Si `latestRelease` es `null`, busca la última versión en los tags o en el registro de paquetes.
 
 Sin `gh`, lee los mismos datos en la página del repo.
