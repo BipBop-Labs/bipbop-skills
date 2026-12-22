@@ -1,6 +1,11 @@
 # Filtro de repos y librerías
 
-Aplica este filtro a cada repo o librería antes de nombrarlo en el brief. Vale para una dependencia, para código que vas a copiar y para una implementación que citas como referencia.
+Aplica este filtro a cada repo o librería antes de proponerlo en el brief. Vale para una dependencia, para código que vas a copiar y para una implementación que citas como ejemplo a seguir.
+El filtro no rige en dos casos:
+
+- **Evidencia de un error.** Puedes citar un issue, una PR o un postmortem de un proyecto que no pasa. Cítalo solo como evidencia y di en qué estado está el proyecto.
+- **Lo que el stack ya usa.** Puedes nombrar una dependencia actual del proyecto, directa o transitiva, para explicar un riesgo o una versión.
+
 Si un subagente busca, incluye el filtro en sus instrucciones y pide los datos de cada candidato.
 
 ## 1. Mínimos
@@ -32,7 +37,7 @@ Si el último commit tiene más de 12 meses, lee los issues y las PRs recientes,
   - dejó de funcionar con un cambio de la plataforma, del protocolo o de una dependencia, y nadie lo arregló.
 
 Sé más estricto si el proyecto depende de algo que cambia seguido, como la API de un tercero. Ahí, un año sin cambios rara vez significa terminado.
-Si la evidencia no alcanza para decidir, dilo en el brief y no lo recomiendes para reutilizar.
+Si la evidencia no alcanza para decidir, el candidato no pasa.
 Si el último commit es reciente, revisa solo que el repo no esté archivado ni declarado sin mantención.
 
 ## 3. Datos
@@ -40,8 +45,12 @@ Si el último commit es reciente, revisa solo que el repo no esté archivado ni 
 Consulta los datos en esta sesión. No los estimes ni los cites de memoria. Con `gh`:
 
 ```bash
-gh api graphql -F o=OWNER -F n=REPO -f query='query($o:String!,$n:String!){repository(owner:$o,name:$n){stargazerCount createdAt isArchived isFork licenseInfo{spdxId} latestRelease{publishedAt} defaultBranchRef{target{... on Commit{committedDate history{totalCount}}}}}}'
+gh api graphql -f o=OWNER -f n=REPO -f query='query($o:String!,$n:String!){repository(owner:$o,name:$n){stargazerCount createdAt isArchived isFork licenseInfo{spdxId} latestRelease{publishedAt} defaultBranchRef{target{... on Commit{committedDate history{totalCount}}}}}}'
+gh api 'repos/OWNER/REPO/commits?per_page=100' --jq '.[].commit.committer.date[:7]' | sort | uniq -c
 ```
+
+El segundo comando cuenta los últimos 100 commits por mes. Úsalo para el historial.
+Si `latestRelease` es `null`, busca la última versión en los tags o en el registro de paquetes.
 
 Sin `gh`, lee los mismos datos en la página del repo.
 Si encontraste un paquete en un registro (npm, PyPI), mide su repo. Si el paquete no enlaza un repo público, descártalo.

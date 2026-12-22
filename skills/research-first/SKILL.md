@@ -67,7 +67,7 @@ Criterio de término: cada eje tiene al menos una fuente leída, o una nota que 
 ### 4. Evaluar las fuentes
 
 Aplica los [criterios de evaluación](references/fuentes.md) y clasifica cada hallazgo como requisito, consenso u opinión.
-Antes de nombrar un repo o una librería, aplica el [filtro de repos](references/filtro-de-repos.md). No menciones proyectos nuevos, sin adopción o abandonados.
+Antes de proponer un repo o una librería como solución, dependencia o ejemplo, aplica el [filtro de repos](references/filtro-de-repos.md). No propongas proyectos nuevos, sin adopción o abandonados.
 
 ### 5. Parar a tiempo
 
@@ -98,6 +98,6 @@ Al entregar, cierra con dos o tres líneas que conectan las decisiones del resul
 
 - El brief tiene contexto, requisitos con fuente primaria y fecha, y preguntas abiertas cuando las hay.
 - Si la tarea produce código, el brief cita al menos una implementación similar leída en su código fuente, o explica por qué no hay.
-- Cada repo del brief pasa el filtro, con datos consultados en esta sesión.
+- Cada repo que el brief propone pasa el filtro, con datos consultados en esta sesión.
 - La tarea original está terminada, o la respuesta explica qué decisión de la persona falta para terminarla.
 - El resultado respeta cada requisito del brief, y el resultado explica cada desviación del consenso.
