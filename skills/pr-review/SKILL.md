@@ -30,7 +30,7 @@ Los pasos 4 a 6 corren con subagentes, como dice "Cómo correr la review".
 
 ## Cómo correr la review
 
-Para toda review, incluso si la haces sin subagentes, sigue las [etapas de búsqueda y verificación independiente](references/ejecucion.md). Si hay MCP de Paseo, lee también la [guía de Paseo](references/paseo.md).
+Para toda review, incluso si la haces sin subagentes, sigue las [etapas de búsqueda y verificación independiente](references/ejecucion.md). Si hay dos o más proveedores disponibles (por ejemplo, Claude Code y Codex), quien revisa es un proveedor distinto al que escribió el código, como dice [review entre proveedores](references/proveedores.md). Con el MCP de Paseo, lánzalos con la [guía de Paseo](references/paseo.md).
 
 ## Criterios de revisión
 
