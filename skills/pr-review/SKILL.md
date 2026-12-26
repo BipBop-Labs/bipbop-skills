@@ -17,7 +17,7 @@ Esta skill da el método. El repositorio o el equipo puede traer su propia pauta
 2. Lee el diff completo antes de comentar. El alcance y la higiene se evalúan con la PR entera, no archivo por archivo. Lee primero los contratos (schemas, tipos, endpoints, migraciones, config) y después la lógica que los usa.
 3. Arma la tabla de decisiones del autor (ver "Decisiones del autor") antes de buscar hallazgos. Muchos hallazgos graves son una decisión implícita.
 4. Recorre las categorías y guarda solo hallazgos reales del diff. Las categorías dicen qué mirar. No obligan a comentar algo de cada una.
-5. Verifica cada hallazgo en el código antes de reportarlo. Abre el archivo completo, no solo el hunk, y busca si el caso ya está resuelto. Reporta "no maneja el caso X" solo después de confirmar que no hay un check para X. Si el impacto depende de datos reales, mídelo con una query de solo lectura y pon el número en el hallazgo.
+5. Verifica cada hallazgo en el código antes de reportarlo. Abre el archivo completo, no solo el hunk, y busca si el caso ya está resuelto. Reporta "no maneja el caso X" solo después de confirmar que no hay un check para X. Si el impacto depende de datos reales, el orquestador lo mide con una query de solo lectura, se lo pasa a quien verifica y el número va en el hallazgo.
 6. Descarta lo que no pase este filtro: ¿un senior del equipo lo comentaría, y quien lo lea cambiaría algo en esta PR? Si no, no va.
 7. En toda PR, también en un refactor, revisa "Regresiones inesperadas". Si un agente escribió la PR, revisa también "Código escrito por agentes".
 8. Carga `bipbop-skills:code-principles` y aplica sus chequeos de diseño al diff.
