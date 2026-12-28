@@ -6,6 +6,7 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ### Changed
 
+- `pr-review` (`bipbop-skills` 0.19.0): la review entre proveedores ya no depende de Paseo. Si hay dos o más proveedores disponibles, revisa uno distinto al que escribió el código. Sin Paseo, detecta las CLI de Codex y Claude Code y lanza la otra en solo lectura. Con un solo proveedor, o si la otra CLI falla, sigue con subagentes nativos y lo dice en el reporte.
 - `research-first` (`bipbop-skills` 0.18.0): filtra los repos y las librerías antes de proponerlos. Exige 100 estrellas y 1 año de antigüedad, y distingue un proyecto abandonado de uno terminado que ya no necesita cambios, con excepción para repos oficiales. Para reutilizar código, revisa también la licencia, la versión publicada y la madurez de la función.
 - `bipbop-skills` 0.17.1 mueve el detalle de diez skills a archivos de referencia para que Codex cargue las instrucciones completas. El validador comprueba el límite de 8.000 bytes por `SKILL.md`.
 - `pr` (`bipbop-skills` 0.17.0): antes del push corre siempre los tests de las áreas que toca el diff y los obligatorios del repositorio, sobre el último commit. Un test rojo del diff vuelve al loop de `fix`; uno que ya fallaba en la base se pregunta. También aplica cuando otro flujo ya corrió la review.

@@ -19,7 +19,7 @@ Por qué importa aquí, en una frase. Qué hacer, en una frase o un snippet.
 
 Sin encabezados por categoría, sin saludo, sin intro, sin firma y sin cierre "En general, la PR...". Cita la regla de la pauta solo si no es obvia. Un problema que se repite en varios archivos es un hallazgo con todas las ubicaciones.
 
-Si no hay hallazgos ni decisiones implícitas, el reporte completo es una línea:
+Si no hay hallazgos ni decisiones implícitas, el reporte completo es esta línea más la de quién revisó ([proveedores.md](proveedores.md), sección 5):
 
 > Sin comentarios: revisé el diff contra la pauta de review.
 
