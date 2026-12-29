@@ -48,7 +48,9 @@ Escribe todo texto de interfaz con `microcopy`.
 
 ## 6. Piso de oficio y criterio
 
-Antes de entregar, revisa el mock contra [references/oficio.md](references/oficio.md) y [references/criterio.md](references/criterio.md). Borra lo que falle; no lo justifiques.
+Revisa el mock o la interfaz modificada contra [references/oficio.md](references/oficio.md) y [references/criterio.md](references/criterio.md). Antes de entregar, elimina lo que falle.
+
+En todo cambio, incluso uno chico, revisa las esquinas anidadas. Si los bordes son paralelos y equidistantes, usa radios concéntricos. Calcula el radio interior con los tokens del proyecto según [la regla de radios](references/oficio.md#radios-concéntricos).
 
 ## 7. Entregar
 
